@@ -77,10 +77,7 @@ export default function Home() {
             I&apos;m Sid. Research is where I start, and shipping is where I finish.
           </p>
           <div className="mt-8 max-w-[62ch] space-y-5 text-[17px] text-graphite">
-            <p>
-              Right now I do UX research on AI at Apple, in the Vision Products Group, as a contractor
-              through TELUS International.
-            </p>
+            <p>Right now I do user research at Apple.</p>
             <p>
               Most research ends in a report. Mine usually ends in something people can use. I have about
               three years of experience across AI, health, and enterprise robotics, an M.S. in

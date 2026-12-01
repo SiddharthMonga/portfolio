@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeroCheckIn } from "@/components/HeroCheckIn";
 import { WorkIndex } from "@/components/WorkIndex";
+import { Fill } from "@/components/Fill";
 import { featured, moreWork, site } from "@/content/projects";
 
 const principles = [
@@ -71,7 +72,13 @@ export default function Home() {
 
       {/* About */}
       <section id="about" className="mt-36 scroll-mt-10 grid gap-10 md:grid-cols-[minmax(0,15rem)_1fr]">
-        <h2 className="text-[15px] text-graphite">About</h2>
+        <div>
+          <h2 className="text-[15px] text-graphite">About</h2>
+          {/* Photo goes here: add /public/sid.jpg and swap this block for an <Image>. */}
+          <div className="mt-6 flex aspect-[4/5] max-w-[15rem] items-center justify-center rounded-lg bg-tray p-4 text-center">
+            <Fill value={{ todo: "your photo" }} />
+          </div>
+        </div>
         <div>
           <p className="max-w-[30ch] text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[36px]">
             I&apos;m Sid. Research is where I start, and shipping is where I finish.

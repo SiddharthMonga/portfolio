@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { withPages } from "@/content/projects";
 import { Fill } from "@/components/Fill";
 import { BuildLog } from "@/components/BuildLog";
+import { ProjectImage } from "@/components/ProjectImage";
 
 export function generateStaticParams() {
   return withPages.map((p) => ({ slug: p.slug }));
@@ -58,9 +59,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       <figure className="mt-16">
         <div className="aspect-[16/9] rounded-xl bg-tray p-4 sm:p-8">
-          <div className="flex h-full items-center justify-center rounded-lg border border-line bg-paper">
-            <Fill value={{ todo: `hero screenshot of ${project.name}` }} />
-          </div>
+          <ProjectImage project={project} sizes="(min-width: 1152px) 1088px, 100vw" priority />
         </div>
       </figure>
 

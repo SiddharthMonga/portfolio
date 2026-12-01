@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Project, Status } from "@/content/projects";
+import { ProjectImage } from "./ProjectImage";
 
 const statusText: Record<Status, string> = {
   live: "Live",
@@ -45,14 +46,21 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       {/* Hover preview, desktop only. Real screenshots replace the tray content later. */}
       <div aria-hidden className="hidden lg:block">
         <div className="sticky top-10">
-          <div
-            className={`flex aspect-[4/5] flex-col justify-end rounded-lg bg-tray p-5 transition-opacity duration-200 ${
-              current ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <div className="mb-auto h-2/3 rounded-md border border-line bg-paper" />
-            <p className="mt-4 text-[15px] font-medium">{current?.name}</p>
-            <p className="text-[14px] text-graphite">{current ? statusText[current.status] : ""}</p>
+          <div className="rounded-lg bg-tray p-4">
+            <div className="relative aspect-[4/3]">
+              {projects.map((p) => (
+                <div
+                  key={p.slug}
+                  className={`absolute inset-0 transition-opacity duration-200 ${
+                    p.slug === current.slug ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <ProjectImage project={p} sizes="300px" />
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-[15px] font-medium">{current.name}</p>
+            <p className="text-[14px] text-graphite">{statusText[current.status]}</p>
           </div>
         </div>
       </div>

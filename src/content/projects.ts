@@ -32,6 +32,9 @@ export type Project = {
   summary: string; // one sentence under the title on the case study
   spec: { label: string; value: Text }[];
   liveUrl?: string;
+  // One image per project, used on the homepage preview AND the case study hero,
+  // so people recognize it instead of having to recall it. Put files in /public/work/.
+  image?: string;
   decisions: Decision[];
   log: LogEntry[];
 };
@@ -111,7 +114,7 @@ export const projects: Project[] = [
   {
     slug: "clara",
     name: "Clara",
-    year: "2025",
+    year: "2024",
     outcome: "Mental wellness check-ins, designed and built end to end.",
     status: "building",
     tier: "featured",

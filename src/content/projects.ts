@@ -230,7 +230,8 @@ export const site = {
   name: "Siddharth Monga",
   email: "siddharthmonga4@gmail.com",
   role: "UX researcher who designs and ships",
-  headline: "I find out what people need, then build it.",
+  headline: "I research, design, and ship products people actually use.",
+  // Wrap up to three key phrases in **double asterisks** to emphasize them.
   lede:
-    "UX researcher who designs and ships. I study how people experience new technology, especially AI, and turn what I learn into tested, working products, using AI to go from insight to prototype in days.",
+    "**UX researcher** at heart. Research tells me what to build, and design and **AI** help me ship it, from first interview to **working prototype** in days.",
 };

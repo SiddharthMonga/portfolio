@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HeroCheckIn } from "@/components/HeroCheckIn";
 import { WorkIndex } from "@/components/WorkIndex";
 import { Fill } from "@/components/Fill";
+import { Emphasis } from "@/components/Emphasis";
 import { featured, moreWork, site } from "@/content/projects";
 
 const principles = [
@@ -32,7 +33,9 @@ export default function Home() {
           <h1 className="max-w-[16ch] text-[44px] leading-[1.02] font-medium tracking-[-0.04em] sm:text-[60px] lg:text-[68px]">
             {site.headline}
           </h1>
-          <p className="mt-7 max-w-[46ch] text-[18px] leading-relaxed text-graphite">{site.lede}</p>
+          <p className="mt-7 max-w-[46ch] text-[18px] leading-relaxed text-graphite">
+            <Emphasis text={site.lede} />
+          </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link
               href="#work"

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: `${site.name}, ${site.role}`,
     template: `%s · ${site.name}`,
   },
-  description: site.lede,
+  description: site.lede.replaceAll("**", ""),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

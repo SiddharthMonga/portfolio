@@ -233,5 +233,6 @@ export const site = {
   headline: "I research, design, and ship products people actually use.",
   // Wrap up to three key phrases in **double asterisks** to emphasize them.
   lede:
-    "**UX researcher** at heart. Research tells me what to build, and design and **AI** help me ship it, from first interview to **working prototype** in days.",
+    "**UX researcher and designer** at heart. Research finds the problem worth solving, design shapes the answer, and **AI** helps me ship the product in days.",
+  current: "Currently a user researcher at Apple",
 };

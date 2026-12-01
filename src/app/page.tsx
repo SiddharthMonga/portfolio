@@ -30,6 +30,10 @@ export default function Home() {
       {/* Hero: the work leads */}
       <section className="grid items-center gap-14 pt-16 pb-24 md:grid-cols-[1.35fr_1fr] md:pt-24 md:pb-32">
         <div className="settle">
+          <p className="mb-6 flex items-center gap-2.5 text-[15px] text-graphite">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-cobalt" />
+            {site.current}
+          </p>
           <h1 className="max-w-[16ch] text-[44px] leading-[1.02] font-medium tracking-[-0.04em] sm:text-[60px] lg:text-[68px]">
             {site.headline}
           </h1>

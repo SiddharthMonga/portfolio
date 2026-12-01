@@ -58,6 +58,57 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "care-labs",
+    name: "Care Labs",
+    year: "2024",
+    outcome: "Health insurance literacy research, published at AMIA 2024.",
+    status: "case-study",
+    tier: "featured",
+    summary:
+      "A health insurance literacy platform co-designed with international students at UMBC. Researched, built, and published at AMIA 2024.",
+    spec: [
+      { label: "Role", value: "Lead UX Researcher" },
+      { label: "Timeline", value: "Jan to Oct 2024" },
+      { label: "Outcome", value: "Published at AMIA 2024" },
+    ],
+    decisions: [
+      { title: "Co-designed with the students it serves", detail: todo("Why co-design, and how sessions ran.") },
+      { title: todo("A key design decision"), detail: todo("What you chose, and what the research showed.") },
+      { title: "From research to a published paper", detail: todo("What the AMIA paper contributed.") },
+    ],
+    log: [
+      {
+        kind: "text",
+        heading: "The bet",
+        body: todo("Why international students struggle with US health insurance, and what Compass set out to fix."),
+      },
+      {
+        kind: "text",
+        heading: "Where I went deep",
+        body: todo("Methods and scale: number of participants, interviews, surveys, co-design sessions."),
+      },
+      {
+        kind: "paths",
+        heading: "Paths not taken",
+        tried: todo("An idea the research ruled out"),
+        chose: todo("What the platform became instead"),
+        note: todo("One short line on what the students taught you"),
+      },
+      {
+        kind: "metrics",
+        heading: "What changed",
+        metrics: [{ value: "AMIA 2024", label: "published, as lead researcher" }],
+        body: todo("Findings or outcomes beyond the publication."),
+      },
+      {
+        kind: "ai",
+        heading: "What I'd do with AI now",
+        then: todo("How synthesis and analysis were done in 2024."),
+        now: todo("How you'd run it today with AI."),
+      },
+    ],
+  },
+  {
     slug: "clara",
     name: "Clara",
     year: "2025",
@@ -130,57 +181,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "care-labs",
-    name: "Care Labs",
-    year: "2024",
-    outcome: "Health insurance literacy research, published at AMIA 2024.",
-    status: "case-study",
-    tier: "featured",
-    summary:
-      "A health insurance literacy platform co-designed with international students at UMBC. Researched, built, and published at AMIA 2024.",
-    spec: [
-      { label: "Role", value: "Lead UX Researcher" },
-      { label: "Timeline", value: "Jan to Oct 2024" },
-      { label: "Outcome", value: "Published at AMIA 2024" },
-    ],
-    decisions: [
-      { title: "Co-designed with the students it serves", detail: todo("Why co-design, and how sessions ran.") },
-      { title: todo("A key design decision"), detail: todo("What you chose, and what the research showed.") },
-      { title: "From research to a published paper", detail: todo("What the AMIA paper contributed.") },
-    ],
-    log: [
-      {
-        kind: "text",
-        heading: "The bet",
-        body: todo("Why international students struggle with US health insurance, and what Compass set out to fix."),
-      },
-      {
-        kind: "text",
-        heading: "Where I went deep",
-        body: todo("Methods and scale: number of participants, interviews, surveys, co-design sessions."),
-      },
-      {
-        kind: "paths",
-        heading: "Paths not taken",
-        tried: todo("An idea the research ruled out"),
-        chose: todo("What the platform became instead"),
-        note: todo("One short line on what the students taught you"),
-      },
-      {
-        kind: "metrics",
-        heading: "What changed",
-        metrics: [{ value: "AMIA 2024", label: "published, as lead researcher" }],
-        body: todo("Findings or outcomes beyond the publication."),
-      },
-      {
-        kind: "ai",
-        heading: "What I'd do with AI now",
-        then: todo("How synthesis and analysis were done in 2024."),
-        now: todo("How you'd run it today with AI."),
-      },
-    ],
-  },
-  {
     slug: "bank-of-america",
     name: "Bank of America concept",
     year: "",
@@ -226,7 +226,8 @@ export const withPages = projects.filter((p) => p.tier === "featured");
 export const site = {
   name: "Siddharth Monga",
   email: "siddharthmonga4@gmail.com",
-  headline: "I design products, then build them so you can use them.",
+  role: "UX researcher who designs and ships",
+  headline: "I find out what people need, then build it.",
   lede:
-    "Product designer and design technologist in Sunnyvale. Robotics UX at GreyOrange, research published at AMIA 2024, now shipping AI tools.",
+    "UX researcher who designs and ships. I study how people experience new technology, especially AI, and turn what I learn into tested, working products, using AI to go from insight to prototype in days.",
 };

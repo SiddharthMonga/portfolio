@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name}, product designer and design technologist`,
+    default: `${site.name}, ${site.role}`,
     template: `%s · ${site.name}`,
   },
   description: site.lede,

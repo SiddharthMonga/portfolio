@@ -74,17 +74,18 @@ export default function Home() {
         <h2 className="text-[15px] text-graphite">About</h2>
         <div>
           <p className="max-w-[30ch] text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[36px]">
-            I&apos;m Sid. I work where design, research, and code meet.
+            I&apos;m Sid. Research is where I start, and shipping is where I finish.
           </p>
           <div className="mt-8 max-w-[62ch] space-y-5 text-[17px] text-graphite">
             <p>
-              I have about three years of experience across enterprise robotics, health, and AI products. I
-              hold an M.S. in Human-Computer Interaction from UMBC and a B.E. in Computer Science, which is
-              why I&apos;m as comfortable in a codebase as in a research session.
+              Right now I do UX research on AI at Apple, in the Vision Products Group, as a contractor
+              through TELUS International.
             </p>
             <p>
-              Right now I moderate usability studies on consumer hardware, including pre-launch AI products,
-              and I build AI design tools on the side.
+              Most research ends in a report. Mine usually ends in something people can use. I have about
+              three years of experience across AI, health, and enterprise robotics, an M.S. in
+              Human-Computer Interaction from UMBC, and a B.E. in Computer Science, so I&apos;m as
+              comfortable in a codebase as in a research session.
             </p>
           </div>
 

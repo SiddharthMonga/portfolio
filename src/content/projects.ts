@@ -180,9 +180,8 @@ export const projects: Project[] = [
       {
         kind: "text",
         heading: "Where I went deep",
-        body: todo(
-          "How the field research at the DHL site worked: days on site, who you shadowed or interviewed, and the moment you saw something the brief never mentioned.",
-        ),
+        body:
+          "I worked on site at DHL, shadowing technicians, operators, and fulfilment staff through real shifts. I watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
       },
       {
         kind: "workflow",
@@ -267,8 +266,10 @@ export const projects: Project[] = [
       {
         kind: "ai",
         heading: "What I'd do with AI now",
-        then: todo("How a key part of this work was done in 2025, for example synthesizing field notes or prototyping the dashboards."),
-        now: todo("How you'd do it today with AI, and what it would change."),
+        then:
+          "Every round meant synthesizing shadowing notes and interviews by hand, then reworking prototypes before the next visit. Patterns surfaced days after I'd seen them on the floor.",
+        now:
+          "I'd synthesize notes with AI the same day, so patterns surface between visits instead of after them. I'd test working prototypes fed with simulated data from 700 bots, so technicians react to real faults and delays, not static screens. And I'd draft plain-English versions of every raw error string with AI, then validate them with technicians. The calls on what to observe and what to change would stay mine.",
       },
     ],
   },

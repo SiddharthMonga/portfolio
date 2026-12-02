@@ -159,20 +159,17 @@ export function BuildLog({ entries }: { entries: LogEntry[] }) {
         <span className="h-px flex-1 border-t border-dashed border-graphite/40" />
       </div>
 
-      <ol className="mt-4">
-        {entries.map((e, i) => (
+      <ul className="mt-4">
+        {entries.map((e) => (
           <li
             key={e.heading}
             className="grid gap-6 border-b border-line py-14 last:border-b-0 md:grid-cols-[minmax(0,15rem)_1fr]"
           >
-            <div>
-              <p className="text-[14px] text-graphite tabular-nums">Entry {i + 1}</p>
-              <h3 className="mt-1 text-[22px] leading-tight font-medium tracking-[-0.02em]">{e.heading}</h3>
-            </div>
+            <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">{e.heading}</h3>
             <Entry entry={e} />
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }

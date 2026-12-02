@@ -249,13 +249,6 @@ export const projects: Project[] = [
         ],
       },
       {
-        kind: "paths",
-        heading: "Paths not taken",
-        tried: todo("An approach you explored and dropped, in any of the three workflows"),
-        chose: todo("What you shipped instead"),
-        note: todo("One short line on why the first idea lost"),
-      },
-      {
         kind: "list",
         heading: "What I learned",
         items: [

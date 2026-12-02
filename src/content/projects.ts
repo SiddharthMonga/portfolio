@@ -20,7 +20,16 @@ export type LogEntry =
       note: Text; // the one handwritten margin note
     }
   | { kind: "metrics"; heading: string; metrics: { value: string; label: string }[]; body?: Text }
-  | { kind: "ai"; heading: string; then: Text; now: Text };
+  | { kind: "ai"; heading: string; then: Text; now: Text }
+  | { kind: "list"; heading: string; items: Text[] }
+  | {
+      kind: "workflow";
+      heading: string;
+      who: string; // the user role this workflow serves
+      problem: Text[];
+      changes: Text[];
+      metrics: { value: string; label: string }[];
+    };
 
 export type Project = {
   slug: string;
@@ -133,52 +142,132 @@ export const projects: Project[] = [
     slug: "greyorange",
     name: "GreyOrange",
     year: "2025",
-    outcome: "Warehouse tools that cut floor downtime by 70%.",
+    outcome: "Warehouse tools that cut floor downtime per robot fault by 70%.",
     status: "case-study",
     tier: "featured",
     summary:
-      "Redesigned the tools people use every day to run warehouses that rely on GreyOrange's autonomous fulfillment robots.",
+      "Redesigned three workflows in the warehouse management system behind GreyOrange's autonomous robots, grounded in field research at a live DHL fulfilment site.",
     spec: [
       { label: "Role", value: "UX Designer" },
       { label: "Timeline", value: "Jun to Sep 2025" },
-      { label: "Context", value: "Enterprise deployments, including DHL and Maersk" },
+      { label: "Research", value: "On site at a live DHL fulfilment center" },
+      { label: "Scope", value: "3 workflows, 3 user roles, 700+ robots on one floor" },
     ],
     decisions: [
-      { title: todo("The decision behind the 70% drop in downtime"), detail: todo("What you changed, and what you chose not to do.") },
-      { title: todo("The decision behind fewer supervisor calls"), detail: todo("What operators could now resolve on their own, and how.") },
-      { title: todo("A trade-off you made"), detail: todo("What you gave up, and why it was worth it.") },
+      {
+        title: "Pause one zone, not the whole floor",
+        detail:
+          "A single faulty bot used to stop every robot on the floor. Zone-based fault isolation pauses only the affected zone, cutting floor downtime per fault by 70%.",
+      },
+      {
+        title: "Tell operators what's coming, and why it's late",
+        detail:
+          "A live arrival countdown, a mini-queue with item counts, and inline delay reasons cut calls asking about delays by 80%.",
+      },
+      {
+        title: "Surface shipment risk before it reaches the line",
+        detail:
+          "A priority-ranked tote queue with SLA-risk flags and upstream delay alerts cut status calls by 90%.",
+      },
     ],
     log: [
       {
         kind: "text",
         heading: "The bet",
-        body: todo("Who uses these tools, what was going wrong on the floor, and what you set out to change."),
+        body:
+          "The floor runs 20 hours a day with more than 700 robots, so every confusing screen costs throughput. Bad UX here isn't an annoyance, it's lost orders. Three roles were underserved: robot technicians, pick station operators, and fulfilment staff.",
       },
       {
         kind: "text",
         heading: "Where I went deep",
-        body: todo("Research you did that others wouldn't have: floor visits, shadowing, interviews, data."),
+        body: todo(
+          "How the field research at the DHL site worked: days on site, who you shadowed or interviewed, and the moment you saw something the brief never mentioned.",
+        ),
+      },
+      {
+        kind: "workflow",
+        heading: "Finding the one broken robot among 700",
+        who: "Robot technicians",
+        problem: [
+          "One faulty bot paused the entire floor, because faults couldn't be isolated by zone.",
+          "Broken bots were invisible among 700+ identical grid squares.",
+          "Errors were raw technical strings with no guidance, and travel paths couldn't be checked.",
+          "Nobody could see the downstream business impact of a fault.",
+        ],
+        changes: [
+          "Zone-based fault isolation, so only the affected zone pauses.",
+          "A red outline and pulsing badge that make the faulty bot findable at a glance.",
+          "Plain-English errors with suggested next steps.",
+          "A toggle comparing the intended and actual travel path.",
+          "An impact panel showing tasks blocked and orders delayed.",
+        ],
+        metrics: [
+          { value: "70%", label: "less floor downtime per fault" },
+          { value: "58%", label: "faster to locate a faulty bot" },
+          { value: "3×", label: "faster triage of multiple faults" },
+        ],
+      },
+      {
+        kind: "workflow",
+        heading: "Telling operators what's coming",
+        who: "Pick station operators",
+        problem: [
+          "No warning of incoming bots or how many items they carried.",
+          "No reason given when a bot was delayed.",
+          "Weak visual hierarchy and poor contrast on the station monitors.",
+        ],
+        changes: [
+          "A persistent arrival countdown with a mini-queue of upcoming bots.",
+          "Item-count badges on every queued bot.",
+          "Inline delay reasons naming the source bot and zone.",
+          "Configurable audio cues for arrivals, delays, and completions.",
+          "Large type for critical numbers, smaller for context, tested against monitor glare.",
+        ],
+        metrics: [
+          { value: "35%", label: "less operator idle time" },
+          { value: "80%", label: "fewer calls asking about delays" },
+          { value: "22%", label: "more accurate task preparation" },
+        ],
+      },
+      {
+        kind: "workflow",
+        heading: "Seeing shipment risk before it arrives",
+        who: "Fulfilment staff",
+        problem: [
+          "No way to prioritize totes at the end of the line.",
+          "No visibility into upstream problems or shipment risk.",
+          "No context when a tote arrived late or incomplete.",
+        ],
+        changes: [
+          "A priority-ranked tote queue with SLA-at-risk flags.",
+          "Upstream delays shown before they reach the line.",
+          "A reason and estimated arrival for every delayed tote.",
+        ],
+        metrics: [
+          { value: "90%", label: "fewer status calls" },
+          { value: "40%", label: "less idle time" },
+        ],
       },
       {
         kind: "paths",
         heading: "Paths not taken",
-        tried: todo("An approach you explored and dropped"),
+        tried: todo("An approach you explored and dropped, in any of the three workflows"),
         chose: todo("What you shipped instead"),
         note: todo("One short line on why the first idea lost"),
       },
       {
-        kind: "metrics",
-        heading: "What changed",
-        metrics: [
-          { value: "70%", label: "less floor downtime" },
-          { value: "80%+", label: "fewer supervisor calls" },
-          { value: "30%", label: "better SLA performance" },
+        kind: "list",
+        heading: "What I learned",
+        items: [
+          "Going on site surfaced problems the brief never mentioned. They lived in the gap between what people said they needed and what they actually did.",
+          "In a live environment with no room for error, every design choice lands on the people who depend on the system each shift.",
+          "Enterprise users are experts. They need clarity, not simplification.",
         ],
       },
       {
         kind: "ai",
         heading: "What I'd do with AI now",
-        then: todo("How a key part of this work was done in 2025."),
+        then: todo("How a key part of this work was done in 2025, for example synthesizing field notes or prototyping the dashboards."),
         now: todo("How you'd do it today with AI, and what it would change."),
       },
     ],

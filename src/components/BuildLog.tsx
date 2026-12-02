@@ -69,6 +69,65 @@ function Entry({ entry }: { entry: LogEntry }) {
         </div>
       );
 
+    case "list":
+      return (
+        <ul className="max-w-[62ch] space-y-4 text-[18px] leading-relaxed text-graphite">
+          {entry.items.map((item, i) => (
+            <li key={i} className="border-l-2 border-cobalt pl-5">
+              <Fill value={item} />
+            </li>
+          ))}
+        </ul>
+      );
+
+    case "workflow":
+      return (
+        <div>
+          <p className="text-[15px] text-graphite">For {entry.who.toLowerCase()}</p>
+          <div className="mt-5 grid gap-10 md:grid-cols-2">
+            <div>
+              <h4 className="text-[15px] font-medium">What was broken</h4>
+              <ul className="mt-3 space-y-2.5 text-[16px] leading-relaxed text-graphite">
+                {entry.problem.map((p, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-graphite/50" />
+                    <span>
+                      <Fill value={p} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-[15px] font-medium">What I changed</h4>
+              <ul className="mt-3 space-y-2.5 text-[16px] leading-relaxed text-graphite">
+                {entry.changes.map((c, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-cobalt" />
+                    <span>
+                      <Fill value={c} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+            {entry.metrics.map((m) => (
+              <div key={m.label}>
+                <dt className="sr-only">{m.label}</dt>
+                <dd>
+                  <span className="block text-[36px] leading-none font-medium tracking-[-0.03em] text-cobalt tabular-nums">
+                    {m.value}
+                  </span>
+                  <span className="mt-2 block text-[15px] text-graphite">{m.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      );
+
     case "ai":
       return (
         <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">

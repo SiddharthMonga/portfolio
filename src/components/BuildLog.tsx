@@ -99,7 +99,7 @@ function Entry({ entry }: { entry: LogEntry }) {
               </ul>
             </div>
             <div>
-              <h4 className="text-[15px] font-medium">What I changed</h4>
+              <h4 className="text-[15px] font-medium">What I designed</h4>
               <ul className="mt-3 space-y-2.5 text-[16px] leading-relaxed text-graphite">
                 {entry.changes.map((c, i) => (
                   <li key={i} className="flex gap-3">

@@ -152,6 +152,7 @@ export const projects: Project[] = [
       { label: "Timeline", value: "Jun to Sep 2025" },
       { label: "Research", value: "On site at a live DHL fulfilment center" },
       { label: "Scope", value: "3 workflows, 3 user roles, 700+ robots on one floor" },
+      { label: "Skills", value: "Field research, enterprise UX, accessibility, data visualization, prototyping" },
     ],
     decisions: [
       {
@@ -175,7 +176,7 @@ export const projects: Project[] = [
         kind: "text",
         heading: "The bet",
         body:
-          "The floor runs 20 hours a day with more than 700 robots, so every confusing screen costs throughput. Bad UX here isn't an annoyance, it's lost orders. Three roles were underserved: robot technicians, pick station operators, and fulfilment staff.",
+          "The floor runs 20 hours a day with more than 700 robots: RMS bots that bring racks to pickers, and RTP bots that sort and transport. Every confusing screen costs throughput. Bad UX here isn't an annoyance, it's lost orders. Three roles were underserved: robot technicians, pick station operators, and fulfilment staff.",
       },
       {
         kind: "text",
@@ -214,14 +215,14 @@ export const projects: Project[] = [
         problem: [
           "No warning of incoming bots or how many items they carried.",
           "No reason given when a bot was delayed.",
-          "Alerts were visual-only, so operators looking away during picks missed them, on a floor too loud to rely on sound alone.",
+          "Alerts didn't work for everyone: some operators were hard of hearing, others missed visual alerts while looking away during picks, and the floor is loud.",
           "Weak visual hierarchy and poor contrast on the station monitors.",
         ],
         changes: [
           "A persistent arrival countdown with a mini-queue of upcoming bots.",
           "Item-count badges on every queued bot.",
           "Inline delay reasons naming the source bot and zone.",
-          "Audio cues for arrivals, delays, and completions, configurable so they cut through a loud floor.",
+          "Alerts on more than one channel: a stronger visual layer, plus configurable audio cues for arrivals, delays, and completions.",
           "Large type for critical numbers, smaller for context, tested against monitor glare.",
         ],
         metrics: [

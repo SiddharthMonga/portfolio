@@ -112,7 +112,7 @@ function Entry({ entry }: { entry: LogEntry }) {
               </ul>
             </div>
           </div>
-          <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-[repeat(auto-fit,minmax(8rem,1fr))]">
             {entry.metrics.map((m) => (
               <div key={m.label}>
                 <dt className="sr-only">{m.label}</dt>

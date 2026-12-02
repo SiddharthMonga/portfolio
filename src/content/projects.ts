@@ -157,7 +157,7 @@ export const projects: Project[] = [
       {
         title: "Pause one zone, not the whole floor",
         detail:
-          "A single faulty bot used to stop every robot on the floor. Zone-based fault isolation pauses only the affected zone, cutting floor downtime per fault by 70%.",
+          "A single faulty bot used to stop every robot on the floor. Zone-based fault isolation pauses only the affected zone, keeping technicians safe while the rest of the floor keeps moving. Floor downtime per fault dropped 70%.",
       },
       {
         title: "Tell operators what's coming, and why it's late",
@@ -196,13 +196,14 @@ export const projects: Project[] = [
         changes: [
           "Zone-based fault isolation, so only the affected zone pauses.",
           "A red outline and pulsing badge that make the faulty bot findable at a glance.",
-          "Plain-English errors with suggested next steps.",
+          "Plain-English errors with the likely cause and fix, so technicians can decide on the spot: pause the zone, or call the bot back to them.",
           "A toggle comparing the intended and actual travel path.",
           "An impact panel showing tasks blocked and orders delayed.",
         ],
         metrics: [
           { value: "70%", label: "less floor downtime per fault" },
           { value: "58%", label: "faster to locate a faulty bot" },
+          { value: "45%", label: "faster to resolve a fault" },
           { value: "3×", label: "faster triage of multiple faults" },
         ],
       },

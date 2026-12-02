@@ -247,6 +247,7 @@ export const projects: Project[] = [
         metrics: [
           { value: "90%", label: "fewer status calls" },
           { value: "40%", label: "less idle time" },
+          { value: "30%", label: "better SLA performance" },
         ],
       },
       {

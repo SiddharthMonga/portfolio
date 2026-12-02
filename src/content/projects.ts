@@ -29,6 +29,7 @@ export type LogEntry =
       problem: Text[];
       changes: Text[];
       metrics: { value: string; label: string }[];
+      metricsNote?: string; // how the numbers were measured or projected
     };
 
 export type Project = {
@@ -142,7 +143,7 @@ export const projects: Project[] = [
     slug: "greyorange",
     name: "GreyOrange",
     year: "2025",
-    outcome: "Warehouse tools that cut floor downtime per robot fault by 70%.",
+    outcome: "Warehouse tool redesigns projected to cut floor downtime per robot fault by 70%.",
     status: "case-study",
     tier: "featured",
     summary:
@@ -152,23 +153,24 @@ export const projects: Project[] = [
       { label: "Timeline", value: "Jun to Sep 2025" },
       { label: "Research", value: "On site at a live DHL fulfilment center" },
       { label: "Scope", value: "3 workflows, 3 user roles, 700+ robots on one floor" },
+      { label: "Outcome", value: "Proposed redesigns, tested with users on site" },
       { label: "Skills", value: "Field research, enterprise UX, accessibility, data visualization, prototyping" },
     ],
     decisions: [
       {
         title: "Pause one zone, not the whole floor",
         detail:
-          "A single faulty bot used to stop every robot on the floor. Zone-based fault isolation pauses only the affected zone, keeping technicians safe while the rest of the floor keeps moving. Floor downtime per fault dropped 70%.",
+          "A single faulty bot used to stop every robot on the floor. Zone-based fault isolation pauses only the affected zone, keeping technicians safe while the rest of the floor keeps moving. In on-site testing, it was projected to cut floor downtime per fault by 70%.",
       },
       {
         title: "Tell operators what's coming, and why it's late",
         detail:
-          "A live arrival countdown, a mini-queue with item counts, and inline delay reasons cut calls asking about delays by 80%.",
+          "A live arrival countdown, a mini-queue with item counts, and inline delay reasons. In testing, operators were projected to make 80% fewer calls asking about delays.",
       },
       {
         title: "Surface shipment risk before it reaches the line",
         detail:
-          "A priority-ranked tote queue with SLA-risk flags and upstream delay alerts cut status calls by 90%.",
+          "A priority-ranked tote queue with SLA-risk flags and upstream delay alerts, projected in testing to cut status calls by 90%.",
       },
     ],
     log: [
@@ -207,6 +209,7 @@ export const projects: Project[] = [
           { value: "45%", label: "faster to resolve a fault" },
           { value: "3×", label: "faster triage of multiple faults" },
         ],
+        metricsNote: "Projected from testing the prototypes with technicians on site.",
       },
       {
         kind: "workflow",
@@ -230,6 +233,7 @@ export const projects: Project[] = [
           { value: "80%", label: "fewer calls asking about delays" },
           { value: "22%", label: "more accurate task preparation" },
         ],
+        metricsNote: "Projected from testing the prototypes with operators on site.",
       },
       {
         kind: "workflow",
@@ -250,6 +254,7 @@ export const projects: Project[] = [
           { value: "40%", label: "less idle time" },
           { value: "30%", label: "better SLA performance" },
         ],
+        metricsNote: "Projected from testing the prototypes with fulfilment staff on site.",
       },
       {
         kind: "list",

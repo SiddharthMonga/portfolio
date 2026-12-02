@@ -125,6 +125,7 @@ function Entry({ entry }: { entry: LogEntry }) {
               </div>
             ))}
           </dl>
+          {entry.metricsNote && <p className="mt-5 text-[14px] text-graphite">{entry.metricsNote}</p>}
         </div>
       );
 

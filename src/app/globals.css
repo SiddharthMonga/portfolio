@@ -71,6 +71,35 @@ body {
   animation: settle 700ms 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Live status dot: a soft glow that breathes outward, like a "live" indicator. */
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-cobalt);
+  flex-shrink: 0;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-cobalt);
+  animation: status-glow 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes status-glow {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

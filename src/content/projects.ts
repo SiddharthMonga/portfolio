@@ -214,13 +214,14 @@ export const projects: Project[] = [
         problem: [
           "No warning of incoming bots or how many items they carried.",
           "No reason given when a bot was delayed.",
+          "Alerts were visual-only, so operators looking away during picks missed them, on a floor too loud to rely on sound alone.",
           "Weak visual hierarchy and poor contrast on the station monitors.",
         ],
         changes: [
           "A persistent arrival countdown with a mini-queue of upcoming bots.",
           "Item-count badges on every queued bot.",
           "Inline delay reasons naming the source bot and zone.",
-          "Configurable audio cues for arrivals, delays, and completions.",
+          "Audio cues for arrivals, delays, and completions, configurable so they cut through a loud floor.",
           "Large type for critical numbers, smaller for context, tested against monitor glare.",
         ],
         metrics: [

@@ -159,7 +159,7 @@ export const projects: Project[] = [
     spec: [
       { label: "Role", value: "Sole UX designer, with PMs, engineers, and operators" },
       { label: "Timeline", value: "Jun to Sep 2025, contract" },
-      { label: "Research", value: "Shadowed 20 to 30 people at a live DHL fulfilment center" },
+      { label: "Research", value: "Six pick and put loops, plus packing and shipping teams, on a live DHL floor" },
       { label: "Scope", value: "3 workflows, 3 user roles, 700+ robots on one floor" },
       { label: "Outcome", value: "Redesigns tested on site, handed off, and adopted by the team" },
       { label: "Skills", value: "Field research, enterprise UX, accessibility, data visualization, prototyping" },
@@ -233,7 +233,7 @@ export const projects: Project[] = [
         kind: "text",
         heading: "Where I went deep",
         body:
-          "I was the only UX designer, working alongside PMs, engineers, and the operators themselves. On site at DHL, around live operations, I shadowed 20 to 30 people through real shifts. I followed the pick and put loops closely, each run by five pickers and five put operators, and watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
+          "I was the only UX designer, working alongside PMs, engineers, and the operators themselves. On site at DHL, around live operations, I shadowed six pick and put loops, each run by five pickers and five put operators, plus the packing and shipping teams, often with 20 to 30 people working at once. I followed the loops closely through real shifts and watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
       },
       {
         kind: "workflow",

@@ -29,6 +29,7 @@ export type LogEntry =
       problem: Text[];
       changes: Text[];
       metrics: { value: string; label: string }[];
+      screens?: string[]; // titles of the project screens shown inside this workflow
       metricsNote?: string; // how the numbers were measured or projected
       before?: { step: string; detail: string }[]; // the old experience, step by step
       after?: { step: string; detail: string }[]; // the redesigned experience
@@ -156,11 +157,11 @@ export const projects: Project[] = [
     summary:
       "Redesigned three workflows in the warehouse management system behind GreyOrange's autonomous robots, grounded in field research at a live DHL fulfilment site.",
     spec: [
-      { label: "Role", value: "UX Designer" },
-      { label: "Timeline", value: "Jun to Sep 2025" },
-      { label: "Research", value: "On site at a live DHL fulfilment center" },
+      { label: "Role", value: "Sole UX designer, with PMs, engineers, and operators" },
+      { label: "Timeline", value: "Jun to Sep 2025, contract" },
+      { label: "Research", value: "Shadowed 20 to 30 people at a live DHL fulfilment center" },
       { label: "Scope", value: "3 workflows, 3 user roles, 700+ robots on one floor" },
-      { label: "Outcome", value: "Proposed redesigns, tested with users on site" },
+      { label: "Outcome", value: "Redesigns tested on site, handed off, and adopted by the team" },
       { label: "Skills", value: "Field research, enterprise UX, accessibility, data visualization, prototyping" },
     ],
     decisions: [
@@ -232,11 +233,12 @@ export const projects: Project[] = [
         kind: "text",
         heading: "Where I went deep",
         body:
-          "I worked on site at DHL, around live operations, shadowing technicians, operators, and fulfilment staff through real shifts. I watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
+          "I was the only UX designer, working alongside PMs, engineers, and the operators themselves. On site at DHL, around live operations, I shadowed 20 to 30 people through real shifts. I followed the pick and put loops closely, each run by five pickers and five put operators, and watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
       },
       {
         kind: "workflow",
         heading: "Finding one broken bot among 700+",
+        screens: ["RMS Map, Full Floor View", "Bot Detail Panel, Error State"],
         who: "Robot technicians",
         problem: [
           "One faulty bot paused the entire floor, because faults couldn't be isolated by zone.",
@@ -277,6 +279,7 @@ export const projects: Project[] = [
       {
         kind: "workflow",
         heading: "The operator had no idea what was coming",
+        screens: ["Pick Station Dashboard", "Delay State"],
         who: "Pick station operators",
         problem: [
           "No bot arrival time, so operators stood idle or rushed, unable to pace their work.",
@@ -314,6 +317,7 @@ export const projects: Project[] = [
       {
         kind: "workflow",
         heading: "The last checkpoint had the least information",
+        screens: ["Fulfillment Dashboard", "Tote At Risk State"],
         who: "Fulfilment staff",
         problem: [
           "All totes looked equal, with no way to tell which orders were SLA-critical.",
@@ -347,6 +351,12 @@ export const projects: Project[] = [
           { value: "30%", label: "better SLA performance" },
         ],
         metricsNote: "Projected from testing the prototypes with fulfilment staff on site.",
+      },
+      {
+        kind: "text",
+        heading: "What happened next",
+        body:
+          "I handed the redesigns off to the PMs and engineers, and the team adopted them. My contract ended in September 2025, so I wasn't there to measure results after launch, which is why the numbers above are projections from on-site testing.",
       },
       {
         kind: "list",

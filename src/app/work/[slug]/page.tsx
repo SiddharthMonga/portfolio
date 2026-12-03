@@ -6,6 +6,7 @@ import { withPages } from "@/content/projects";
 import { Fill } from "@/components/Fill";
 import { BuildLog } from "@/components/BuildLog";
 import { ProjectImage } from "@/components/ProjectImage";
+import { screenId } from "@/lib/screens";
 
 export function generateStaticParams() {
   return withPages.map((p) => ({ slug: p.slug }));
@@ -84,43 +85,35 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </section>
       )}
 
-      {project.screens && project.screens.length > 0 && (
+      {/* Screen strip: every key screen in one glance; each jumps to its place in the story */}
+      {project.screens && project.screens.some((sc) => sc.image) && (
         <section aria-labelledby="screens" className="mt-20">
           <h2 id="screens" className="text-[15px] text-graphite">
             Key screens
           </h2>
-          <div className="mt-6 space-y-16 border-t border-ink pt-8">
-            {project.screens.map((sc) => (
-              <figure key={sc.title} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-10">
-                <div className="rounded-lg bg-tray p-3 sm:p-5">
-                  {sc.image ? (
-                    <Image
-                      src={sc.image}
-                      alt={sc.title}
-                      width={1600}
-                      height={1280}
-                      sizes="(min-width: 1152px) 780px, 100vw"
-                      className="h-auto w-full rounded-md border border-line"
-                    />
-                  ) : (
-                    <div className="flex aspect-[16/10] items-center justify-center rounded-md border border-line bg-paper p-4 text-center">
-                      <Fill value={{ todo: `${sc.title} screen` }} />
-                    </div>
-                  )}
-                </div>
-                <figcaption className="lg:pt-2">
-                  <p className="text-[18px] font-medium tracking-[-0.01em]">{sc.title}</p>
-                  <p className="mt-1 text-[14px] text-graphite">Proposed redesign, for {sc.context.toLowerCase()}</p>
-                  <p className="mt-3 text-[16px] leading-relaxed text-graphite">{sc.caption}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <ul className="mt-4 grid grid-cols-3 gap-3 border-t border-ink pt-5 sm:grid-cols-6">
+            {project.screens
+              .filter((sc) => sc.image)
+              .map((sc) => (
+                <li key={sc.title}>
+                  <a href={`#${screenId(sc.title)}`} className="group block">
+                    <span className="block rounded-md bg-tray p-1.5">
+                      <span className="relative block aspect-[5/4] overflow-hidden rounded-sm border border-line transition-transform duration-200 group-hover:-translate-y-0.5">
+                        <Image src={sc.image!} alt="" fill sizes="180px" className="object-cover object-top" />
+                      </span>
+                    </span>
+                    <span className="mt-2 block text-[13px] leading-snug text-graphite transition-colors group-hover:text-cobalt">
+                      {sc.title}
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ul>
         </section>
       )}
 
       {/* Build log: the 5-minute read */}
-      <BuildLog entries={project.log} />
+      <BuildLog entries={project.log} screens={project.screens ?? []} />
 
       <nav aria-label="Next project" className="mt-24 border-t border-ink pt-8">
         <p className="text-[15px] text-graphite">Next</p>

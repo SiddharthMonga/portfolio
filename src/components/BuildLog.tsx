@@ -1,5 +1,7 @@
 import type { LogEntry } from "@/content/projects";
 import { Fill } from "./Fill";
+import { ZoomableScreen } from "./ZoomableScreen";
+import type { Screen } from "@/lib/screens";
 
 // A step-by-step experience flow, used to compare the old and redesigned experience.
 function Flow({
@@ -46,7 +48,7 @@ function Flow({
   );
 }
 
-function Entry({ entry }: { entry: LogEntry }) {
+function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
   switch (entry.kind) {
     case "text":
       return (
@@ -157,6 +159,14 @@ function Entry({ entry }: { entry: LogEntry }) {
               </ul>
             </div>
           </div>
+          {entry.screens && entry.screens.length > 0 && (
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {entry.screens.map((t) => {
+                const sc = screens.find((x) => x.title === t);
+                return sc ? <ZoomableScreen key={t} screen={sc} /> : null;
+              })}
+            </div>
+          )}
           {entry.before && entry.after && (
             <div className="mt-10 space-y-3">
               <Flow label="Before" steps={entry.before} />
@@ -200,7 +210,7 @@ function Entry({ entry }: { entry: LogEntry }) {
   }
 }
 
-export function BuildLog({ entries }: { entries: LogEntry[] }) {
+export function BuildLog({ entries, screens = [] }: { entries: LogEntry[]; screens?: Screen[] }) {
   if (entries.length === 0) return null;
   return (
     <section aria-labelledby="build-log" className="mt-28">
@@ -218,7 +228,7 @@ export function BuildLog({ entries }: { entries: LogEntry[] }) {
             className="grid gap-6 border-b border-line py-14 last:border-b-0 md:grid-cols-[minmax(0,15rem)_1fr]"
           >
             <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">{e.heading}</h3>
-            <Entry entry={e} />
+            <Entry entry={e} screens={screens} />
           </li>
         ))}
       </ul>

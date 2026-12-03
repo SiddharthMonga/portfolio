@@ -1,6 +1,51 @@
 import type { LogEntry } from "@/content/projects";
 import { Fill } from "./Fill";
 
+// A step-by-step experience flow, used to compare the old and redesigned experience.
+function Flow({
+  label,
+  steps,
+  accent = false,
+}: {
+  label: string;
+  steps: { step: string; detail: string }[];
+  accent?: boolean;
+}) {
+  return (
+    <div
+      className={`rounded-lg p-4 sm:p-5 ${accent ? "bg-cobalt-soft" : "bg-tray"}`}
+    >
+      <p className={`text-[14px] font-medium ${accent ? "text-cobalt-deep" : "text-graphite"}`}>{label}</p>
+      <ol className="mt-3 flex flex-col md:flex-row md:items-stretch">
+        {steps.map((s, i) => (
+          <li key={i} className="flex flex-col md:min-w-0 md:flex-1 md:flex-row md:items-center">
+            <div className="rounded-md border border-line bg-paper px-3 py-2 md:h-full md:min-w-0 md:flex-1">
+              <p className="text-[14px] font-medium leading-snug">{s.step}</p>
+              <p className="text-[13px] leading-snug text-graphite">{s.detail}</p>
+            </div>
+            {i < steps.length - 1 && (
+              <svg
+                aria-hidden
+                width="22"
+                height="10"
+                viewBox="0 0 22 10"
+                className="mx-auto my-1 shrink-0 rotate-90 md:mx-1 md:my-0 md:rotate-0"
+              >
+                <path
+                  d="M2 5h16m-4-4 4 4-4 4"
+                  fill="none"
+                  stroke={accent ? "#1f3fd1" : "#5b5f66"}
+                  strokeWidth="1.2"
+                />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Entry({ entry }: { entry: LogEntry }) {
   switch (entry.kind) {
     case "text":
@@ -112,6 +157,12 @@ function Entry({ entry }: { entry: LogEntry }) {
               </ul>
             </div>
           </div>
+          {entry.before && entry.after && (
+            <div className="mt-10 space-y-3">
+              <Flow label="Before" steps={entry.before} />
+              <Flow label="After" steps={entry.after} accent />
+            </div>
+          )}
           <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-[repeat(auto-fit,minmax(8rem,1fr))]">
             {entry.metrics.map((m) => (
               <div key={m.label}>

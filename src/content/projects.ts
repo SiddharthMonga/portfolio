@@ -30,6 +30,8 @@ export type LogEntry =
       changes: Text[];
       metrics: { value: string; label: string }[];
       metricsNote?: string; // how the numbers were measured or projected
+      before?: { step: string; detail: string }[]; // the old experience, step by step
+      after?: { step: string; detail: string }[]; // the redesigned experience
     };
 
 export type Project = {
@@ -178,30 +180,45 @@ export const projects: Project[] = [
         kind: "text",
         heading: "The bet",
         body:
-          "The floor runs 20 hours a day with more than 700 robots: RMS bots that bring racks to pickers, and RTP bots that sort and transport. Every confusing screen costs throughput. Bad UX here isn't an annoyance, it's lost orders. Three roles were underserved: robot technicians, pick station operators, and fulfilment staff.",
+          "GreyOrange builds autonomous robots for warehouse fulfilment. The system runs 20 hours a day, shutting down only between midnight and 4am, with 700+ robots on a single floor: RMS bots in small and large rack sizes that bring items to pickers, and RTP bots that sort and transport. At that scale, poor UX isn't a design problem. It's a throughput problem. Three roles were underserved by the same system: robot technicians, pick station operators, and fulfilment staff.",
       },
       {
         kind: "text",
         heading: "Where I went deep",
         body:
-          "I worked on site at DHL, shadowing technicians, operators, and fulfilment staff through real shifts. I watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
+          "I worked on site at DHL, around live operations, shadowing technicians, operators, and fulfilment staff through real shifts. I watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
       },
       {
         kind: "workflow",
-        heading: "Finding the one broken robot among 700",
+        heading: "Finding one broken bot among 700+",
         who: "Robot technicians",
         problem: [
           "One faulty bot paused the entire floor, because faults couldn't be isolated by zone.",
-          "Broken bots were invisible among 700+ identical grid squares.",
-          "Errors were raw technical strings with no guidance, and travel paths couldn't be checked.",
-          "Nobody could see the downstream business impact of a fault.",
+          "Broken bots were invisible among 700+ identical squares on the map.",
+          "Errors were raw strings like \"Main_Error: Large Angular Deviation\", with no context or guidance.",
+          "Travel paths weren't visible, so obstructions couldn't be diagnosed from the map.",
+          "No view of which orders a fault affected, so technicians couldn't triage by business impact.",
         ],
         changes: [
-          "Zone-based fault isolation, so only the affected zone pauses.",
-          "A red outline and pulsing badge that make the faulty bot findable at a glance.",
-          "Plain-English errors with the likely cause and fix, so technicians can decide on the spot: pause the zone, or call the bot back to them.",
-          "A toggle comparing the intended and actual travel path.",
-          "An impact panel showing tasks blocked and orders delayed.",
+          "Zone-based fault isolation: a fault pauses only its zone, while the other 34 keep running.",
+          "A red outline and pulsing badge that make the faulty bot visible at full-floor zoom.",
+          "Plain-English errors with the likely cause and fix, like \"Wheel slip at [88,1], check floor surface\", so technicians can decide on the spot: pause the zone, or call the bot back to them.",
+          "A toggle comparing intended and actual travel paths, to diagnose deviations and obstructions.",
+          "An impact panel (\"Blocking 4 tasks, delaying 2 orders\") so technicians triage by business impact, not just fault type.",
+        ],
+        before: [
+          { step: "Bot fault", detail: "Alert fires" },
+          { step: "Pause floor", detail: "All 700+ bots stop" },
+          { step: "Find the bot", detail: "Scan a tiny grid" },
+          { step: "Read error", detail: "No guidance" },
+          { step: "Resume floor", detail: "Major downtime" },
+        ],
+        after: [
+          { step: "Bot fault", detail: "Zone auto-isolated" },
+          { step: "Spot the bot", detail: "Red outline, instant ID" },
+          { step: "Go to zone", detail: "Others keep running" },
+          { step: "Read plain error", detail: "\"Wheel slip at [88,1]\"" },
+          { step: "Fix and resume", detail: "Minimal downtime" },
         ],
         metrics: [
           { value: "70%", label: "less floor downtime per fault" },
@@ -213,20 +230,33 @@ export const projects: Project[] = [
       },
       {
         kind: "workflow",
-        heading: "Telling operators what's coming",
+        heading: "The operator had no idea what was coming",
         who: "Pick station operators",
         problem: [
-          "No warning of incoming bots or how many items they carried.",
-          "No reason given when a bot was delayed.",
+          "No bot arrival time, so operators stood idle or rushed, unable to pace their work.",
+          "No item count for incoming bots, so they couldn't prepare.",
+          "When one bot blocked another's path, operators just waited, with no explanation.",
           "Alerts didn't work for everyone: some operators were hard of hearing, others missed visual alerts while looking away during picks, and the floor is loud.",
-          "Weak visual hierarchy and poor contrast on the station monitors.",
+          "Every number had equal weight, with poor contrast on warehouse monitors and no clear reading order.",
         ],
         changes: [
-          "A persistent arrival countdown with a mini-queue of upcoming bots.",
-          "Item-count badges on every queued bot.",
-          "Inline delay reasons naming the source bot and zone.",
-          "Alerts on more than one channel: a stronger visual layer, plus configurable audio cues for arrivals, delays, and completions.",
-          "Large type for critical numbers, smaller for context, tested against monitor glare.",
+          "A persistent countdown (\"Next bot in 27s\") with a mini-queue of upcoming bots.",
+          "An item-count badge on every queued bot, so operators can pace and prepare.",
+          "Inline delay reasons with the source and an estimate (\"Bot 13443 blocking path in Zone 28, est. 45s\"), so no supervisor call is needed.",
+          "Alerts on more than one channel: a stronger visual layer, plus audio cues for arrivals, delays, and completions, configurable per operator.",
+          "A clear type hierarchy (extra large for critical numbers, medium for context, small for metadata), high contrast and tested against monitor glare.",
+        ],
+        before: [
+          { step: "Wait for bot", detail: "No ETA visible" },
+          { step: "Bot arrives", detail: "Items buried in UI" },
+          { step: "Delay occurs", detail: "No explanation" },
+          { step: "Call supervisor", detail: "Find out why" },
+        ],
+        after: [
+          { step: "Visible countdown", detail: "\"Next bot: 27s\"" },
+          { step: "Items visible", detail: "Clear item count" },
+          { step: "Delay flagged", detail: "\"Bot 13443, Zone 28\"" },
+          { step: "No call needed", detail: "Self-service info" },
         ],
         metrics: [
           { value: "35%", label: "less operator idle time" },
@@ -237,17 +267,33 @@ export const projects: Project[] = [
       },
       {
         kind: "workflow",
-        heading: "Seeing shipment risk before it arrives",
+        heading: "The last checkpoint had the least information",
         who: "Fulfilment staff",
         problem: [
-          "No way to prioritize totes at the end of the line.",
-          "No visibility into upstream problems or shipment risk.",
-          "No context when a tote arrived late or incomplete.",
+          "All totes looked equal, with no way to tell which orders were SLA-critical.",
+          "Staff learned about upstream delays last, after the delay had already hit them.",
+          "No view of which totes were at risk of missing the truck. Once the truck left, the order was gone.",
+          "No explanation when a tote arrived late or incomplete.",
         ],
         changes: [
-          "A priority-ranked tote queue with SLA-at-risk flags.",
+          "A tote queue ranked by urgency, with SLA-at-risk orders flagged in red.",
           "Upstream delays shown before they reach the line.",
-          "A reason and estimated arrival for every delayed tote.",
+          "Shipment cutoff timers, so staff see what will miss the truck while there's still time.",
+          "A reason and estimated arrival for every delayed tote, so nobody has to call for status.",
+        ],
+        before: [
+          { step: "Tote expected", detail: "No ETA, no priority" },
+          { step: "Tote missing", detail: "No reason shown" },
+          { step: "Call supervisor", detail: "Ask questions" },
+          { step: "Wait", detail: "Idle time" },
+          { step: "Shipment leaves", detail: "Order likely missed" },
+        ],
+        after: [
+          { step: "See full queue", detail: "Ranked by urgency" },
+          { step: "Priority clear", detail: "SLA risk visible" },
+          { step: "Risk flagged", detail: "\"Bot rerouting, +3m\"" },
+          { step: "No calls", detail: "Self-service info" },
+          { step: "Shipment met", detail: "On the truck" },
         ],
         metrics: [
           { value: "90%", label: "fewer status calls" },

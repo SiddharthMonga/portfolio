@@ -17,14 +17,15 @@ export function ZoomableScreen({ screen }: { screen: Screen }) {
         className="group block w-full cursor-zoom-in rounded-lg bg-tray p-2.5 text-left"
         aria-label={`Enlarge ${screen.title}`}
       >
-        <Image
-          src={screen.image}
-          alt={screen.title}
-          width={1600}
-          height={1280}
-          sizes="(min-width: 1152px) 400px, 50vw"
-          className="h-auto w-full rounded-md border border-line transition-transform duration-200 group-hover:scale-[1.01]"
-        />
+        <span className="relative block aspect-[5/4] overflow-hidden rounded-md border border-line">
+          <Image
+            src={screen.image}
+            alt={screen.title}
+            fill
+            sizes="(min-width: 1152px) 400px, 50vw"
+            className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+          />
+        </span>
       </button>
       <figcaption className="mt-3 text-[15px]">
         <span className="font-medium">{screen.title}</span>

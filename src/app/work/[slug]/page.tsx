@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       </Link>
 
       {/* Spec: the 10-second read */}
-      <header className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <header className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr] md:items-start">
         <div className="settle">
           <h1 className="text-[48px] leading-none font-medium tracking-[-0.04em] sm:text-[64px]">{project.name}</h1>
           <p className="mt-6 max-w-[44ch] text-[20px] leading-snug text-graphite">{project.summary}</p>

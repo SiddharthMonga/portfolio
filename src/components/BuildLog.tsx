@@ -159,39 +159,32 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
             <p className="text-[15px] text-graphite">
               For {entry.who.toLowerCase()}
             </p>
-            <div className="mt-5 grid gap-10 md:grid-cols-2">
-              <div>
-                <h4 className="text-[15px] font-medium">What was broken</h4>
-                <ul className="mt-3 space-y-2.5 text-[16px] leading-relaxed text-graphite">
-                  {entry.problem.map((p, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span
-                        aria-hidden
-                        className="mt-[11px] h-px w-3 shrink-0 bg-graphite/50"
-                      />
-                      <span>
-                        <Fill value={p} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="mt-5">
+              <div className="hidden grid-cols-2 gap-8 border-b border-ink pb-3 text-[15px] font-medium sm:grid">
+                <p>What was broken</p>
+                <p className="text-cobalt-deep">What I designed</p>
               </div>
-              <div>
-                <h4 className="text-[15px] font-medium">What I designed</h4>
-                <ul className="mt-3 space-y-2.5 text-[16px] leading-relaxed text-graphite">
-                  {entry.changes.map((c, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span
-                        aria-hidden
-                        className="mt-[11px] h-px w-3 shrink-0 bg-cobalt"
-                      />
-                      <span>
-                        <Fill value={c} />
+              <ul>
+                {entry.pairs.map((pair, i) => (
+                  <li
+                    key={i}
+                    className="grid gap-2 border-b border-line py-4 sm:grid-cols-2 sm:gap-8"
+                  >
+                    <p className="text-[16px] leading-relaxed text-graphite">
+                      <span className="mr-2 text-[13px] text-graphite sm:hidden">
+                        Broken
                       </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      <Fill value={pair.problem} />
+                    </p>
+                    <p className="text-[16px] leading-relaxed text-ink">
+                      <span className="mr-2 text-[13px] text-cobalt-deep sm:hidden">
+                        Designed
+                      </span>
+                      <Fill value={pair.design} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
           <div className="md:col-span-2">

@@ -26,8 +26,7 @@ export type LogEntry =
       kind: "workflow";
       heading: string;
       who: string; // the user role this workflow serves
-      problem: Text[];
-      changes: Text[];
+      pairs: { problem: Text; design: Text }[]; // each problem paired with the design that answers it
       metrics: { value: string; label: string }[];
       screens?: string[]; // titles of the project screens shown inside this workflow
       metricsNote?: string; // how the numbers were measured or projected
@@ -240,19 +239,27 @@ export const projects: Project[] = [
         heading: "Finding one broken bot among 700+",
         screens: ["RMS Map, Full Floor View", "Bot Detail Panel, Error State"],
         who: "Robot technicians",
-        problem: [
-          "One faulty bot paused the entire floor, because faults couldn't be isolated by zone.",
-          "Broken bots were invisible among 700+ identical squares on the map.",
-          "Errors were raw strings like \"Main_Error: Large Angular Deviation\", with no context or guidance.",
-          "Travel paths weren't visible, so obstructions couldn't be diagnosed from the map.",
-          "No view of which orders a fault affected, so technicians couldn't triage by business impact.",
-        ],
-        changes: [
-          "Zone-based fault isolation: a fault pauses only its zone, while the other 34 keep running.",
-          "A red outline and pulsing badge that make the faulty bot visible at full-floor zoom.",
-          "Plain-English errors with the likely cause and fix, like \"Wheel slip at [39,1], check floor surface\", so technicians can decide on the spot: pause the zone, or call the bot back to them.",
-          "A toggle comparing intended and actual travel paths, to diagnose deviations and obstructions.",
-          "An impact panel (\"Blocking 4 tasks, delaying 2 orders\") so technicians triage by business impact, not just fault type.",
+        pairs: [
+          {
+            problem: "One faulty bot paused the entire floor.",
+            design:
+              "Zone isolation: only that zone pauses, and the other 34 keep running.",
+          },
+          {
+            problem: "Broken bots were invisible among 700+ identical squares.",
+            design:
+              "A red outline and pulsing badge, visible at full-floor zoom.",
+          },
+          {
+            problem: "Errors were raw strings like \"Main_Error: Large Angular Deviation\".",
+            design:
+              "Plain-English errors with cause and fix (\"Wheel slip at [39,1], check floor surface\"), so technicians decide on the spot: pause the zone, or call the bot back.",
+          },
+          {
+            problem: "No way to see travel paths, or which orders a fault affected.",
+            design:
+              "A path overlay to diagnose obstructions, and an impact panel (\"Blocking 4 tasks, delaying 2 orders\") to triage by business impact.",
+          },
         ],
         before: [
           { step: "Bot fault", detail: "Alert fires" },
@@ -281,19 +288,27 @@ export const projects: Project[] = [
         heading: "The operator had no idea what was coming",
         screens: ["Pick Station Dashboard", "Delay State"],
         who: "Pick station operators",
-        problem: [
-          "No bot arrival time, so operators stood idle or rushed, unable to pace their work.",
-          "No item count for incoming bots, so they couldn't prepare.",
-          "When one bot blocked another's path, operators just waited, with no explanation.",
-          "Alerts didn't work for everyone: some operators were hard of hearing, others missed visual alerts while looking away during picks, and the floor is loud.",
-          "Every number had equal weight, with poor contrast on warehouse monitors and no clear reading order.",
-        ],
-        changes: [
-          "A persistent countdown (\"Next bot in 27s\") with a mini-queue of upcoming bots.",
-          "An item-count badge on every queued bot, so operators can pace and prepare.",
-          "Inline delay reasons with the source and an estimate (\"Bot 13443 blocking path in Zone 28, est. 45s\"), so no supervisor call is needed.",
-          "Alerts on more than one channel: a stronger visual layer, plus audio cues for arrivals, delays, and completions, configurable per operator.",
-          "A clear type hierarchy (extra large for critical numbers, medium for context, small for metadata), high contrast and tested against monitor glare.",
+        pairs: [
+          {
+            problem: "No arrival time or item count, so operators stood idle or rushed.",
+            design:
+              "A countdown (\"Next bot in 27s\") with a mini-queue and item counts.",
+          },
+          {
+            problem: "Delays happened with no explanation. Operators just waited.",
+            design:
+              "Inline delay reasons (\"Bot 13443 blocking path in Zone 28, est. 45s\"). No supervisor call needed.",
+          },
+          {
+            problem: "Alerts got missed: some operators were hard of hearing, others looked away during picks, on a loud floor.",
+            design:
+              "Alerts on more than one channel: stronger visuals plus configurable audio cues.",
+          },
+          {
+            problem: "Every number had equal weight, with poor contrast on the monitors.",
+            design:
+              "A clear type hierarchy, high contrast, tested against glare.",
+          },
         ],
         before: [
           { step: "Wait for bot", detail: "No ETA visible" },
@@ -319,17 +334,22 @@ export const projects: Project[] = [
         heading: "The last checkpoint had the least information",
         screens: ["Fulfillment Dashboard", "Tote At Risk State"],
         who: "Fulfilment staff",
-        problem: [
-          "All totes looked equal, with no way to tell which orders were SLA-critical.",
-          "Staff learned about upstream delays last, after the delay had already hit them.",
-          "No view of which totes were at risk of missing the truck. Once the truck left, the order was gone.",
-          "No explanation when a tote arrived late or incomplete.",
-        ],
-        changes: [
-          "A tote queue ranked by urgency, with SLA-at-risk orders flagged in red.",
-          "Upstream delays shown before they reach the line.",
-          "Shipment cutoff timers, so staff see what will miss the truck while there's still time.",
-          "A reason and estimated arrival for every delayed tote, so nobody has to call for status.",
+        pairs: [
+          {
+            problem: "All totes looked equal, so nobody could tell which orders were SLA-critical.",
+            design:
+              "A tote queue ranked by urgency, with SLA-risk flags.",
+          },
+          {
+            problem: "Upstream delays reached staff last, with no reason or ETA.",
+            design:
+              "Upstream delays shown early, with a reason and ETA for every delayed tote.",
+          },
+          {
+            problem: "No view of which totes would miss the truck. Once it left, the order was gone.",
+            design:
+              "Shipment cutoff timers, while there's still time to act.",
+          },
         ],
         before: [
           { step: "Tote expected", detail: "No ETA, no priority" },

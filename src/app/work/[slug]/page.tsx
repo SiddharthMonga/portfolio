@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -78,6 +79,42 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                   <Fill value={d.detail} />
                 </p>
               </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {project.screens && project.screens.length > 0 && (
+        <section aria-labelledby="screens" className="mt-20">
+          <h2 id="screens" className="text-[15px] text-graphite">
+            Key screens
+          </h2>
+          <div className="mt-6 grid gap-x-8 gap-y-12 border-t border-ink pt-8 md:grid-cols-2">
+            {project.screens.map((sc) => (
+              <figure key={sc.title}>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-tray p-3">
+                  <div className="relative h-full w-full overflow-hidden rounded-md border border-line bg-paper">
+                    {sc.image ? (
+                      <Image
+                        src={sc.image}
+                        alt={sc.title}
+                        fill
+                        sizes="(min-width: 768px) 540px, 100vw"
+                        className="object-contain"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center p-4 text-center">
+                        <Fill value={{ todo: `${sc.title} screen` }} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <figcaption className="mt-4">
+                  <p className="text-[17px] font-medium">{sc.title}</p>
+                  <p className="mt-1 text-[14px] text-graphite">Proposed redesign, for {sc.context.toLowerCase()}</p>
+                  <p className="mt-2 text-[16px] leading-relaxed text-graphite">{sc.caption}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </section>

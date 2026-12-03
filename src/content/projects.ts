@@ -49,6 +49,8 @@ export type Project = {
   image?: string;
   imageFit?: "cover" | "contain"; // contain for composites that must show whole
   decisions: Decision[];
+  // Key screens shown near the top of the case study. Images go in /public/work/.
+  screens?: { title: string; context: string; caption: string; image?: string }[];
   log: LogEntry[];
 };
 
@@ -176,6 +178,41 @@ export const projects: Project[] = [
         title: "Surface shipment risk before it reaches the line",
         detail:
           "A priority-ranked tote queue with SLA-risk flags and upstream delay alerts, projected in testing to cut status calls by 90%.",
+      },
+    ],
+    screens: [
+      {
+        title: "Pick Station Dashboard",
+        context: "Operators",
+        caption:
+          "Bot arrival countdown, incoming queue, picking guidance, and shift stats. Everything an operator needs before the rack arrives.",
+      },
+      {
+        title: "Delay State",
+        context: "Operators",
+        caption: "An amber delay banner replaces the countdown, with the source bot, zone, and estimated wait. No supervisor call needed.",
+      },
+      {
+        title: "RMS Map, Full Floor View",
+        context: "Technicians",
+        caption: "700+ bots on a single floor. Zone 28 highlighted in red, with the faulty bot visible at full-floor zoom.",
+      },
+      {
+        title: "Bot Detail Panel, Error State",
+        context: "Technicians",
+        caption:
+          "A plain-English error card with suggested actions, downstream task impact, and direct controls, so technicians know exactly what to do next.",
+      },
+      {
+        title: "Fulfillment Dashboard",
+        context: "Fulfilment staff",
+        caption: "Priority-ranked tote queue, SLA risk indicators, upstream fault feed, and shipment cutoff timers.",
+      },
+      {
+        title: "Tote At Risk State",
+        context: "Fulfilment staff",
+        caption:
+          "An SLA breach banner with delay context per tote and the upstream fault feed, so staff see what's at risk before the shipment misses its window.",
       },
     ],
     log: [

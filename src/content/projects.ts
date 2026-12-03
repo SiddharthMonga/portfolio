@@ -149,7 +149,7 @@ export const projects: Project[] = [
     name: "GreyOrange",
     year: "2025",
     outcome: "Warehouse tool redesigns projected to cut floor downtime per robot fault by 70%.",
-    image: "/work/greyorange.png", // stand-in cropped from the old site; replace with the original export
+    image: "/work/greyorange.png",
     imageFit: "contain",
     status: "case-study",
     tier: "featured",
@@ -183,33 +183,39 @@ export const projects: Project[] = [
     screens: [
       {
         title: "Pick Station Dashboard",
+        image: "/work/go-pick-station.png",
         context: "Operators",
         caption:
           "Bot arrival countdown, incoming queue, picking guidance, and shift stats. Everything an operator needs before the rack arrives.",
       },
       {
         title: "Delay State",
+        image: "/work/go-delay-state.png",
         context: "Operators",
         caption: "An amber delay banner replaces the countdown, with the source bot, zone, and estimated wait. No supervisor call needed.",
       },
       {
         title: "RMS Map, Full Floor View",
+        image: "/work/go-rms-map.png",
         context: "Technicians",
         caption: "700+ bots on a single floor. Zone 28 highlighted in red, with the faulty bot visible at full-floor zoom.",
       },
       {
         title: "Bot Detail Panel, Error State",
+        image: "/work/go-bot-detail.png",
         context: "Technicians",
         caption:
           "A plain-English error card with suggested actions, downstream task impact, and direct controls, so technicians know exactly what to do next.",
       },
       {
         title: "Fulfillment Dashboard",
+        image: "/work/go-fulfillment.png",
         context: "Fulfilment staff",
         caption: "Priority-ranked tote queue, SLA risk indicators, upstream fault feed, and shipment cutoff timers.",
       },
       {
         title: "Tote At Risk State",
+        image: "/work/go-tote-at-risk.png",
         context: "Fulfilment staff",
         caption:
           "An SLA breach banner with delay context per tote and the upstream fault feed, so staff see what's at risk before the shipment misses its window.",
@@ -242,7 +248,7 @@ export const projects: Project[] = [
         changes: [
           "Zone-based fault isolation: a fault pauses only its zone, while the other 34 keep running.",
           "A red outline and pulsing badge that make the faulty bot visible at full-floor zoom.",
-          "Plain-English errors with the likely cause and fix, like \"Wheel slip at [88,1], check floor surface\", so technicians can decide on the spot: pause the zone, or call the bot back to them.",
+          "Plain-English errors with the likely cause and fix, like \"Wheel slip at [39,1], check floor surface\", so technicians can decide on the spot: pause the zone, or call the bot back to them.",
           "A toggle comparing intended and actual travel paths, to diagnose deviations and obstructions.",
           "An impact panel (\"Blocking 4 tasks, delaying 2 orders\") so technicians triage by business impact, not just fault type.",
         ],
@@ -257,7 +263,7 @@ export const projects: Project[] = [
           { step: "Bot fault", detail: "Zone auto-isolated" },
           { step: "Spot the bot", detail: "Red outline, instant ID" },
           { step: "Go to zone", detail: "Others keep running" },
-          { step: "Read plain error", detail: "\"Wheel slip at [88,1]\"" },
+          { step: "Read plain error", detail: "\"Wheel slip at [39,1]\"" },
           { step: "Fix and resume", detail: "Minimal downtime" },
         ],
         metrics: [

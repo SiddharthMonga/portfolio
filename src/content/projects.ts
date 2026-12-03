@@ -47,6 +47,7 @@ export type Project = {
   // One image per project, used on the homepage preview AND the case study hero,
   // so people recognize it instead of having to recall it. Put files in /public/work/.
   image?: string;
+  imageFit?: "cover" | "contain"; // contain for composites that must show whole
   decisions: Decision[];
   log: LogEntry[];
 };
@@ -146,6 +147,8 @@ export const projects: Project[] = [
     name: "GreyOrange",
     year: "2025",
     outcome: "Warehouse tool redesigns projected to cut floor downtime per robot fault by 70%.",
+    image: "/work/greyorange.png", // stand-in cropped from the old site; replace with the original export
+    imageFit: "contain",
     status: "case-study",
     tier: "featured",
     summary:
@@ -304,11 +307,11 @@ export const projects: Project[] = [
       },
       {
         kind: "list",
-        heading: "What I learned",
+        heading: "What this project taught me",
         items: [
-          "Going on site surfaced problems the brief never mentioned. They lived in the gap between what people said they needed and what they actually did.",
-          "In a live environment with no room for error, every design choice lands on the people who depend on the system each shift.",
-          "Enterprise users are experts. They need clarity, not simplification.",
+          "Going on site changed everything. The real problems were never in the brief. They were in the gaps between what people said they needed and what I saw them actually doing.",
+          "Designing for a live warehouse with no room for error taught me that good design isn't just about the interface. It's about understanding the consequences of getting it wrong for the people who depend on it every shift.",
+          "The biggest lesson: enterprise users are experts. They don't need things simplified. They need things made clear.",
         ],
       },
       {

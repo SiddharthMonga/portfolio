@@ -21,7 +21,7 @@ export function ProjectImage({
           fill
           sizes={sizes}
           priority={priority}
-          className="object-cover object-top"
+          className={project.imageFit === "contain" ? "object-contain p-2" : "object-cover object-top"}
         />
       ) : (
         <div className="flex h-full items-center justify-center p-4 text-center">

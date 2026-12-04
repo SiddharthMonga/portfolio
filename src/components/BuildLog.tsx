@@ -1,7 +1,41 @@
-import type { LogEntry } from "@/content/projects";
+import type { LogEntry, Text } from "@/content/projects";
 import { Fill } from "./Fill";
 import { ZoomableScreen } from "./ZoomableScreen";
 import type { Screen } from "@/lib/screens";
+
+// Two columns that pair each item on the left with its answer on the right.
+function PairTable({
+  left,
+  right,
+  rows,
+}: {
+  left: string;
+  right: string;
+  rows: { a: Text; b: Text }[];
+}) {
+  return (
+    <div>
+      <div className="hidden grid-cols-2 gap-8 border-b border-ink pb-3 text-[15px] font-medium sm:grid">
+        <p>{left}</p>
+        <p className="text-cobalt-deep">{right}</p>
+      </div>
+      <ul>
+        {rows.map((r, i) => (
+          <li key={i} className="grid gap-2 border-b border-line py-4 sm:grid-cols-2 sm:gap-8">
+            <p className="text-[16px] leading-relaxed text-graphite">
+              <span className="mr-2 text-[13px] text-graphite sm:hidden">{left}</span>
+              <Fill value={r.a} />
+            </p>
+            <p className="text-[16px] leading-relaxed text-ink">
+              <span className="mr-2 text-[13px] text-cobalt-deep sm:hidden">{right}</span>
+              <Fill value={r.b} />
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 // A step-by-step experience flow, used to compare the old and redesigned experience.
 function Flow({
@@ -139,6 +173,9 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
           )}
         </div>
       );
+
+    case "pairs":
+      return <PairTable left={entry.left} right={entry.right} rows={entry.rows} />;
 
     case "list":
       return (

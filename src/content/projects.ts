@@ -22,6 +22,7 @@ export type LogEntry =
   | { kind: "metrics"; heading: string; metrics: { value: string; label: string }[]; body?: Text }
   | { kind: "ai"; heading: string; then: Text; now: Text }
   | { kind: "list"; heading: string; items: Text[] }
+  | { kind: "pairs"; heading: string; left: string; right: string; rows: { a: Text; b: Text }[] }
   | {
       kind: "workflow";
       heading: string;
@@ -139,7 +140,7 @@ export const projects: Project[] = [
       { label: "Role", value: "Product designer, self-initiated and solo" },
       { label: "Timeline", value: "Sep 2024 to Jan 2025" },
       { label: "Research", value: "Interviews and surveys with 8 people, plus Calm, Headspace, and Moodfit" },
-      { label: "Testing", value: "Usability tests with 5 people" },
+      { label: "Testing", value: "Usability tests with 5 of the 8 participants" },
       { label: "Platform", value: "Mobile app" },
       { label: "Status", value: "Live product in progress" },
     ],
@@ -193,7 +194,7 @@ export const projects: Project[] = [
         kind: "text",
         heading: "Where I went deep",
         body:
-          "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical.",
+          "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Later, 5 of the 8 came back to test the designs; the others weren't available. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical.",
       },
       {
         kind: "list",
@@ -202,6 +203,7 @@ export const projects: Project[] = [
           "Simplicity wins. People don't leave wellness apps for lack of features. They leave because the apps feel like work.",
           "One size fits nobody. Generic content kills engagement. People wanted the app to respond to how they actually felt.",
           "Lower the barrier. Cost, scheduling, and stigma keep people from professional help.",
+          "Tracking moods helps people see patterns, but the habit is hard to keep.",
         ],
       },
       {
@@ -212,6 +214,30 @@ export const projects: Project[] = [
           "Sofia, 42, HR manager. Supports everyone else's wellbeing while burning out herself; needs privacy and quick relief. Her persona line: \"If it takes more than 2 minutes to feel the benefit, I won't come back.\"",
           "Mia, 19, psychology student. Anxiety spikes around exams; wants to manage it privately and on her own terms, without too many features. Her needs shape the live version: one simple loop, and data that never leaves the phone.",
           "All three are personas built from the research themes, not individual participants.",
+        ],
+      },
+      {
+        kind: "pairs",
+        heading: "From research to design",
+        left: "What the research said",
+        right: "What I designed",
+        rows: [
+          {
+            a: "People leave apps that feel like work.",
+            b: "A five-question conversation instead of a form, with plain words instead of clinical terms.",
+          },
+          {
+            a: "Generic content kills engagement.",
+            b: "A home screen shaped by your onboarding answers and today's mood.",
+          },
+          {
+            a: "Logging moods is a hard habit to keep.",
+            b: "A swipe dial: logging a mood takes one gesture instead of a dropdown.",
+          },
+          {
+            a: "Cost, scheduling, and stigma block therapy.",
+            b: "Booking, rescheduling, and joining sessions without leaving the app.",
+          },
         ],
       },
       {
@@ -233,7 +259,27 @@ export const projects: Project[] = [
           { value: "<30s", label: "to feel oriented" },
         ],
         body:
-          "Testers found it calming and easy to navigate, the conversational onboarding felt personal rather than clinical, and booking therapy felt low pressure. Three things to improve: first-time users wanted a little guidance, mood tracking needed more nuance, and reminders felt passive.",
+          "I clustered what testers told me in an affinity diagram. Four themes came up again and again: simplicity, emotional safety, easy access to help, and content that matches how people feel.",
+      },
+      {
+        kind: "pairs",
+        heading: "What testers told me",
+        left: "What worked",
+        right: "What to improve",
+        rows: [
+          {
+            a: "First impressions: clean, intuitive, and calming.",
+            b: "First-time users wanted a little guidance through key features.",
+          },
+          {
+            a: "Mood tracking was easy, with faces and sliders.",
+            b: "People wanted more nuanced emotions to choose from.",
+          },
+          {
+            a: "The onboarding conversation felt personal, not clinical, and booking therapy felt low pressure.",
+            b: "Reminders felt passive. People wanted nudges based on their mood history.",
+          },
+        ],
       },
       {
         kind: "ai",

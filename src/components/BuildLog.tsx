@@ -264,6 +264,64 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
         </div>
       );
 
+    case "synthesis": {
+      const tints = ["#EEF3FC", "#F3ECFA", "#E9F4F1", "#FFF4E8"];
+      const Note = ({ text, i }: { text: string; i: number }) => (
+        <li
+          className="rounded-md px-3 py-2 text-[14px] leading-snug text-ink"
+          style={{ background: tints[i % tints.length] }}
+        >
+          {text}
+        </li>
+      );
+      return (
+        <>
+          <p className="max-w-[62ch] text-[18px] leading-relaxed text-graphite">
+            {entry.intro}
+          </p>
+          <div className="space-y-10 md:col-span-2">
+            <div>
+              <h4 className="text-[15px] font-medium">Empathy map</h4>
+              <div className="mt-3 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+                {entry.empathy.map((q, qi) => (
+                  <div key={q.name} className="bg-paper p-4">
+                    <p className="text-[13px] font-medium tracking-wide text-[#2F5DAF]">
+                      {q.name}
+                    </p>
+                    <ul className="mt-3 space-y-2">
+                      {q.notes.map((n, i) => (
+                        <Note key={i} text={n} i={qi + i} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 className="text-[15px] font-medium">Affinity diagram</h4>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {entry.affinity.map((g, gi) => (
+                  <div key={g.name} className="rounded-lg bg-[#F5F5F5] p-4">
+                    <p className="text-[13px] font-medium tracking-wide text-[#2F5DAF]">
+                      {g.name}{" "}
+                      <span className="font-normal text-graphite">
+                        ({g.notes.length})
+                      </span>
+                    </p>
+                    <ul className="mt-3 space-y-2">
+                      {g.notes.map((n, i) => (
+                        <Note key={i} text={n} i={gi} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </>
+      );
+    }
+
     case "visual":
       return (
         <div>

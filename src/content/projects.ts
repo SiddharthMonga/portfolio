@@ -59,6 +59,13 @@ export type LogEntry =
       branches: { name: string; items: string[] }[]; // what Home opens into
     }
   | {
+      kind: "synthesis";
+      heading: string;
+      intro: string;
+      empathy: { name: string; notes: string[] }[];
+      affinity: { name: string; notes: string[] }[];
+    }
+  | {
       kind: "visual";
       heading: string;
       intro: string;
@@ -271,18 +278,121 @@ export const projects: Project[] = [
         kind: "text",
         heading: "Where I went deep",
         body: "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical. I sorted what people told me into an empathy map and an affinity diagram, grouping their wants, challenges, and focus areas, and four patterns came out of it. Later, 5 of the 8 came back to test the designs; the others weren't available.",
-        figures: [
+      },
+      {
+        kind: "synthesis",
+        heading: "How I made sense of it",
+        intro:
+          "I put every note from the interviews and surveys on an empathy map, then regrouped the same notes in an affinity diagram. These are the real notes, word for word, with only typos fixed.",
+        empathy: [
           {
-            title: "Empathy map",
-            caption:
-              "Rebuild in code from the real sticky notes: says, thinks, does, feels, pains, and goals.",
-            label: "From the research",
+            name: "Says",
+            notes: [
+              "People 26 and above meditate daily.",
+              "The user said they would like to think clearly when stressed.",
+              "Users are slightly interested in journaling.",
+            ],
           },
           {
-            title: "Affinity diagram",
-            caption:
-              "Rebuild in code from the real sticky notes: features, wants, challenges, and focus.",
-            label: "From the research",
+            name: "Thinks",
+            notes: [
+              "Mindspace and Calm are the main competitors.",
+              "People above 25 believe in self-betterment.",
+              "Using an app keeps their mind busy and organized.",
+              "Help with keeping track of your symptoms.",
+              "Consulting a therapist or psychiatrist is more effective for mental health.",
+            ],
+          },
+          {
+            name: "Does",
+            notes: [
+              "Working professionals face more mental health issues.",
+              "The user practices mindfulness occasionally.",
+              "People engage themselves in activities like talking to a friend, then listening to music and yoga.",
+              "Offer therapy from a psychologist, 24/7.",
+            ],
+          },
+          {
+            name: "Feels",
+            notes: [
+              "Overthinking most of the time.",
+              "The user felt relaxed after meditating.",
+              "People like listening to music, then mindfulness activities, breathing exercises, and guided meditation in the app.",
+              "People want personalized reminders in the app.",
+              "Using an app for mental health has a positive effect.",
+              "People want to hear motivational stories.",
+              "Motivational quotes from the app brought positive emotions.",
+              "People aged 18 to 24 feel more mental health issues.",
+            ],
+          },
+          {
+            name: "Pain",
+            notes: [
+              "Limited free features made the user lose interest.",
+              "Less sleep.",
+              "People judge you when you see a therapist.",
+              "Treatments are vague.",
+              "Doubting the treatment.",
+              "Mental health doctors take their time before saying what's wrong.",
+            ],
+          },
+          {
+            name: "Goals",
+            notes: [
+              "The user used the app when they wanted to sleep peacefully.",
+              "Cultivate positive thinking, break bad habits.",
+              "A pocket-friendly app to monitor anxiety daily.",
+            ],
+          },
+        ],
+        affinity: [
+          {
+            name: "Features",
+            notes: [
+              "People like listening to music, then mindfulness activities, breathing exercises, and guided meditation in the app.",
+              "People want personalized reminders in the app.",
+              "People want to hear motivational stories.",
+              "Motivational quotes from the app brought positive emotions.",
+              "Offer therapy from a psychologist, 24/7.",
+            ],
+          },
+          {
+            name: "Wants",
+            notes: [
+              "Using an app keeps their mind busy and organized.",
+              "Using an app for mental health has a positive effect.",
+              "The user said they would like to think clearly when stressed.",
+              "People engage themselves in activities like talking to a friend, then listening to music and yoga.",
+              "Limited free features made the user lose interest.",
+              "Cultivate positive thinking, break bad habits.",
+              "A pocket-friendly app to monitor anxiety daily.",
+            ],
+          },
+          {
+            name: "Challenges",
+            notes: [
+              "Less sleep.",
+              "Overthinking most of the time.",
+              "Doubting the treatment.",
+              "Users are slightly interested in journaling.",
+              "The user practices mindfulness occasionally.",
+              "People judge you when you see a therapist.",
+              "Working professionals face more mental health issues.",
+              "Treatments are vague.",
+              "Mental health doctors take their time before saying what's wrong.",
+              "People aged 18 to 24 feel more mental health issues.",
+              "Mindspace and Calm are the main competitors.",
+            ],
+          },
+          {
+            name: "Focus",
+            notes: [
+              "People 26 and above meditate daily.",
+              "People above 25 believe in self-betterment.",
+              "The user felt relaxed after meditating.",
+              "Consulting a therapist or psychiatrist is more effective for mental health.",
+              "Help with keeping track of your symptoms.",
+            ],
           },
         ],
       },

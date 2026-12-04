@@ -210,7 +210,8 @@ export const projects: Project[] = [
         items: [
           "Emily, 28, marketing coordinator. Stressed by deadlines and overwhelmed by app choice; needs a few tools that work. Her persona line: \"I don't need 50 features. I need the right three, done well.\"",
           "Sofia, 42, HR manager. Supports everyone else's wellbeing while burning out herself; needs privacy and quick relief. Her persona line: \"If it takes more than 2 minutes to feel the benefit, I won't come back.\"",
-          "Both are personas built from the research themes, not individual participants.",
+          "Mia, 19, psychology student. Anxiety spikes around exams; wants to manage it privately and on her own terms, without too many features. Her needs shape the live version: one simple loop, and data that never leaves the phone.",
+          "All three are personas built from the research themes, not individual participants.",
         ],
       },
       {
@@ -238,9 +239,9 @@ export const projects: Project[] = [
         kind: "ai",
         heading: "What I'd do with AI now",
         then:
-          "Every finding lived in Figma, and the future plans leaned on badges and streaks to keep people coming back.",
+          "Clara lived as a Figma prototype. Testers clicked through screens, and the future plans leaned on badges and streaks to keep people coming back.",
         now:
-          "I'd drop streaks: a missed day shouldn't feel like failing, on an app meant to be safe on a bad day. I'd synthesize interviews with AI the same day, and build in code from the start, so testers use something real instead of clicking through a prototype. That's what the live version of Clara is.",
+          "I'm rebuilding Clara as a working product, with AI as my build partner, so people use the real thing instead of a simulation. And no streaks, by design: a missed day shouldn't feel like failing on an app meant to be safe on a bad day.",
       },
     ],
   },

@@ -139,6 +139,7 @@ export const projects: Project[] = [
       { label: "Role", value: "Product designer, self-initiated and solo" },
       { label: "Timeline", value: "Sep 2024 to Jan 2025" },
       { label: "Research", value: "Interviews and surveys with 8 people, plus Calm, Headspace, and Moodfit" },
+      { label: "Testing", value: "Usability tests with 5 people" },
       { label: "Platform", value: "Mobile app" },
       { label: "Status", value: "Live product in progress" },
     ],
@@ -226,7 +227,7 @@ export const projects: Project[] = [
         kind: "metrics",
         heading: "What testing showed",
         metrics: [
-          { value: "100%", label: "finished all 5 onboarding steps" },
+          { value: "5 of 5", label: "testers finished every onboarding step" },
           { value: "4.4/5", label: "ease of use" },
           { value: "<30s", label: "to feel oriented" },
         ],

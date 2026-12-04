@@ -129,19 +129,118 @@ export const projects: Project[] = [
   {
     slug: "clara",
     name: "Clara",
-    year: "2024",
-    outcome: "Mental wellness check-ins, designed and built end to end.",
+    year: "2025",
+    outcome: "A mental wellness app designed to feel safe to open on a bad day.",
     status: "building",
     tier: "featured",
-    summary: "A mental wellness app, designed solo from research through a working prototype.",
+    summary:
+      "A self-initiated mental wellness app, designed from research through usability testing to feel safe to open on a bad day.",
     spec: [
-      { label: "Role", value: "Solo designer and builder" },
+      { label: "Role", value: "Product designer, self-initiated and solo" },
+      { label: "Timeline", value: "Sep 2024 to Jan 2025" },
+      { label: "Research", value: "Interviews and surveys with 8 people, plus Calm, Headspace, and Moodfit" },
       { label: "Platform", value: "Mobile app" },
-      { label: "Status", value: "Live prototype coming soon" },
+      { label: "Status", value: "Live product in progress" },
     ],
-    decisions: [],
+    decisions: [
+      {
+        title: "Ask how people feel, in plain words",
+        detail:
+          "Emotion-first language, like \"How are you feeling?\", instead of clinical terms. Wellness apps lose people when they feel like a doctor's form.",
+      },
+      {
+        title: "Make the assessment feel finite",
+        detail:
+          "A visible \"2 of 5\" counter turns an open-ended questionnaire into something people can see the end of.",
+      },
+      {
+        title: "Let answers shape the home",
+        detail:
+          "Onboarding is a five-question conversation, not a form, and what people say decides what their home screen shows.",
+      },
+    ],
+    screens: [
+      {
+        title: "Mood check-in",
+        context: "Daily use",
+        caption: "A swipeable dial instead of a dropdown. Logging a mood takes one gesture.",
+      },
+      {
+        title: "Home screen",
+        context: "Daily use",
+        caption: "A personalized day, shaped by mood, goals, and pace.",
+      },
+      {
+        title: "Calming playlist",
+        context: "Daily use",
+        caption: "Curated audio for the moments between therapy and daily life.",
+      },
+      {
+        title: "Online therapy",
+        context: "Getting help",
+        caption: "Book, reschedule, and join sessions without leaving the app.",
+      },
+    ],
     log: [
-      { kind: "text", heading: "The bet", body: todo("What Clara is trying to change for people.") },
+      {
+        kind: "text",
+        heading: "The bet",
+        body:
+          "1 in 5 people struggle with mental health, yet most wellness apps feel more clinical than calming. Long waitlists, high costs, and cold, overwhelming apps make seeking help harder, so people avoid support because the experience feels worse than the problem. The goal: an app that feels safe to open on a bad day.",
+      },
+      {
+        kind: "text",
+        heading: "Where I went deep",
+        body:
+          "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical.",
+      },
+      {
+        kind: "list",
+        heading: "What the research said",
+        items: [
+          "Simplicity wins. People don't leave wellness apps for lack of features. They leave because the apps feel like work.",
+          "One size fits nobody. Generic content kills engagement. People wanted the app to respond to how they actually felt.",
+          "Lower the barrier. Cost, scheduling, and stigma keep people from professional help.",
+        ],
+      },
+      {
+        kind: "list",
+        heading: "Who I designed for",
+        items: [
+          "Emily, 28, marketing coordinator. Stressed by deadlines and overwhelmed by app choice; needs a few tools that work. Her persona line: \"I don't need 50 features. I need the right three, done well.\"",
+          "Sofia, 42, HR manager. Supports everyone else's wellbeing while burning out herself; needs privacy and quick relief. Her persona line: \"If it takes more than 2 minutes to feel the benefit, I won't come back.\"",
+          "Both are personas built from the research themes, not individual participants.",
+        ],
+      },
+      {
+        kind: "list",
+        heading: "How it changed after the wireframes",
+        items: [
+          "I tested the swipe dial as a bare wireframe before adding any color or motion, to make sure the gesture worked on its own.",
+          "The mood question's copy got simpler.",
+          "The sleep scale became readable without a label, using faces to show severity.",
+          "The health goals screen became warmer and more inclusive.",
+        ],
+      },
+      {
+        kind: "metrics",
+        heading: "What testing showed",
+        metrics: [
+          { value: "100%", label: "finished all 5 onboarding steps" },
+          { value: "4.4/5", label: "ease of use" },
+          { value: "<30s", label: "to feel oriented" },
+        ],
+        body:
+          "Testers found it calming and easy to navigate, the conversational onboarding felt personal rather than clinical, and booking therapy felt low pressure. Three things to improve: first-time users wanted a little guidance, mood tracking needed more nuance, and reminders felt passive.",
+      },
+      {
+        kind: "ai",
+        heading: "What I'd do with AI now",
+        then:
+          "Every finding lived in Figma, and the future plans leaned on badges and streaks to keep people coming back.",
+        now:
+          "I'd drop streaks: a missed day shouldn't feel like failing, on an app meant to be safe on a bad day. I'd synthesize interviews with AI the same day, and build in code from the start, so testers use something real instead of clicking through a prototype. That's what the live version of Clara is.",
+      },
     ],
   },
   {

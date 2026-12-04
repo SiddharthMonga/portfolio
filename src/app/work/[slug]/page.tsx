@@ -7,6 +7,7 @@ import { Fill } from "@/components/Fill";
 import { BuildLog } from "@/components/BuildLog";
 import { ProjectImage } from "@/components/ProjectImage";
 import { screenId } from "@/lib/screens";
+import { ZoomableScreen } from "@/components/ZoomableScreen";
 
 export function generateStaticParams() {
   return withPages.map((p) => ({ slug: p.slug }));
@@ -24,6 +25,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   if (index === -1) notFound();
   const project = withPages[index];
   const next = withPages[(index + 1) % withPages.length];
+  const inWorkflows = new Set(
+    project.log.flatMap((e) => (e.kind === "workflow" ? (e.screens ?? []) : [])),
+  );
+  const looseScreens = (project.screens ?? []).filter((sc) => sc.image && !inWorkflows.has(sc.title));
 
   return (
     <article className="mx-auto w-full max-w-6xl px-6 sm:px-10">
@@ -109,6 +114,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 </li>
               ))}
           </ul>
+          {/* Screens not placed inside a workflow get their own grid here */}
+          {looseScreens.length > 0 && (
+            <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">
+              {looseScreens.map((sc) => (
+                <ZoomableScreen key={sc.title} screen={sc} />
+              ))}
+            </div>
+          )}
         </section>
       )}
 

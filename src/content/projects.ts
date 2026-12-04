@@ -210,10 +210,10 @@ export const projects: Project[] = [
         kind: "list",
         heading: "Who I designed for",
         items: [
+          "Three personas, built from the patterns across all 8 interviews.",
           "Emily, 28, marketing coordinator. Stressed by deadlines and overwhelmed by app choice; needs a few tools that work. Her persona line: \"I don't need 50 features. I need the right three, done well.\"",
           "Sofia, 42, HR manager. Supports everyone else's wellbeing while burning out herself; needs privacy and quick relief. Her persona line: \"If it takes more than 2 minutes to feel the benefit, I won't come back.\"",
           "Mia, 19, psychology student. Anxiety spikes around exams; wants to manage it privately and on her own terms, without too many features. Her needs shape the live version: one simple loop, and data that never leaves the phone.",
-          "All three are personas built from the research themes, not individual participants.",
         ],
       },
       {

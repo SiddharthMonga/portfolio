@@ -194,7 +194,7 @@ export const projects: Project[] = [
         kind: "text",
         heading: "Where I went deep",
         body:
-          "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Later, 5 of the 8 came back to test the designs; the others weren't available. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical.",
+          "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Later, 5 of the 8 came back to test the designs; the others weren't available. I sorted what people told me into an empathy map and an affinity diagram, grouping their wants, challenges, and focus areas, and four patterns came out of it. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical.",
       },
       {
         kind: "list",
@@ -258,8 +258,6 @@ export const projects: Project[] = [
           { value: "4.4/5", label: "ease of use" },
           { value: "<30s", label: "to feel oriented" },
         ],
-        body:
-          "I clustered what testers told me in an affinity diagram. Four themes came up again and again: simplicity, emotional safety, easy access to help, and content that matches how people feel.",
       },
       {
         kind: "pairs",

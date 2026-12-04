@@ -24,6 +24,20 @@ export type LogEntry =
   | { kind: "list"; heading: string; items: Text[] }
   | { kind: "pairs"; heading: string; left: string; right: string; rows: { a: Text; b: Text }[] }
   | {
+      kind: "ia";
+      heading: string;
+      intro: string;
+      entry: { step: string; detail: string }[]; // the path into the app
+      branches: { name: string; items: string[] }[]; // what Home opens into
+    }
+  | {
+      kind: "visual";
+      heading: string;
+      intro: string;
+      colors: { name: string; hex: string; role: string }[];
+      fonts: { name: string; role: string; sample: string; family: string }[];
+    }
+  | {
       kind: "workflow";
       heading: string;
       who: string; // the user role this workflow serves
@@ -238,6 +252,41 @@ export const projects: Project[] = [
             a: "Cost, scheduling, and stigma block therapy.",
             b: "Booking, rescheduling, and joining sessions without leaving the app.",
           },
+        ],
+      },
+      {
+        kind: "ia",
+        heading: "How it fits together",
+        intro:
+          "One clear path in, then four places to go. Everything for checking in on yourself lives in one wellness hub, so it never takes more than two taps.",
+        entry: [
+          { step: "Onboarding", detail: "Five questions" },
+          { step: "Sign up or log in", detail: "Mobile, email, or social" },
+          { step: "Profile", detail: "Interests and privacy" },
+          { step: "Home", detail: "Shaped by your answers" },
+        ],
+        branches: [
+          { name: "Home", items: ["Today's tasks", "Featured posts", "Mental state", "Notifications", "Profile"] },
+          { name: "Calming playlist", items: ["Peaceful music", "Create a playlist"] },
+          { name: "Community", items: ["Popular groups", "My groups", "Post in a group"] },
+          { name: "Wellness hub", items: ["Mood tracker", "Assessment", "Activity", "Meditation", "Analytics"] },
+        ],
+      },
+      {
+        kind: "visual",
+        heading: "How it looks and feels",
+        intro:
+          "Calm, not clinical. Soft blues and lavender in a 60-30-10 split, rounded type, and a light background that never shouts. Mood colors stay gentle, so even a bad day doesn't look alarming.",
+        colors: [
+          { name: "Clara blue", hex: "#2F5DAF", role: "Headings and actions" },
+          { name: "Cornflower", hex: "#6495ED", role: "60% of the color" },
+          { name: "Lavender", hex: "#B57EDC", role: "30% of the color" },
+          { name: "Mist", hex: "#F5F5F5", role: "Background" },
+          { name: "Soft gray", hex: "#7F7F7F", role: "Supporting text" },
+        ],
+        fonts: [
+          { name: "Comfortaa", role: "Headings and body", sample: "How are you feeling today?", family: "Comfortaa" },
+          { name: "Montserrat Alternates", role: "Wordmark", sample: "CLARA", family: "Montserrat Alternates" },
         ],
       },
       {

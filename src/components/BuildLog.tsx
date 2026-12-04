@@ -21,13 +21,20 @@ function PairTable({
       </div>
       <ul>
         {rows.map((r, i) => (
-          <li key={i} className="grid gap-2 border-b border-line py-4 sm:grid-cols-2 sm:gap-8">
+          <li
+            key={i}
+            className="grid gap-2 border-b border-line py-4 sm:grid-cols-2 sm:gap-8"
+          >
             <p className="text-[16px] leading-relaxed text-graphite">
-              <span className="mr-2 text-[13px] text-graphite sm:hidden">{left}</span>
+              <span className="mr-2 text-[13px] text-graphite sm:hidden">
+                {left}
+              </span>
               <Fill value={r.a} />
             </p>
             <p className="text-[16px] leading-relaxed text-ink">
-              <span className="mr-2 text-[13px] text-cobalt-deep sm:hidden">{right}</span>
+              <span className="mr-2 text-[13px] text-cobalt-deep sm:hidden">
+                {right}
+              </span>
               <Fill value={r.b} />
             </p>
           </li>
@@ -175,7 +182,110 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
       );
 
     case "pairs":
-      return <PairTable left={entry.left} right={entry.right} rows={entry.rows} />;
+      return (
+        <PairTable left={entry.left} right={entry.right} rows={entry.rows} />
+      );
+
+    case "ia":
+      return (
+        <div>
+          <p className="max-w-[62ch] text-[18px] leading-relaxed text-graphite">
+            {entry.intro}
+          </p>
+          <div className="mt-8 rounded-lg bg-[#F5F5F5] p-4 sm:p-6">
+            <ol className="flex flex-col md:flex-row md:items-stretch">
+              {entry.entry.map((s, i) => (
+                <li
+                  key={s.step}
+                  className="flex flex-col md:min-w-0 md:flex-1 md:flex-row md:items-center"
+                >
+                  <div className="rounded-md border border-[#2F5DAF]/20 bg-paper px-3 py-2 md:h-full md:flex-1">
+                    <p className="text-[14px] font-medium text-[#2F5DAF]">
+                      {s.step}
+                    </p>
+                    <p className="text-[13px] text-graphite">{s.detail}</p>
+                  </div>
+                  {i < entry.entry.length - 1 && (
+                    <svg
+                      aria-hidden
+                      width="22"
+                      height="10"
+                      viewBox="0 0 22 10"
+                      className="mx-auto my-1 shrink-0 rotate-90 md:mx-1 md:my-0 md:rotate-0"
+                    >
+                      <path
+                        d="M2 5h16m-4-4 4 4-4 4"
+                        fill="none"
+                        stroke="#2F5DAF"
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-[13px] text-graphite">
+              Home opens into four places
+            </p>
+            <ul className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {entry.branches.map((b) => (
+                <li
+                  key={b.name}
+                  className="rounded-md border border-line bg-paper p-4"
+                >
+                  <p className="text-[15px] font-medium text-[#2F5DAF]">
+                    {b.name}
+                  </p>
+                  <ul className="mt-2 space-y-1 text-[14px] text-graphite">
+                    {b.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+
+    case "visual":
+      return (
+        <div>
+          <p className="max-w-[62ch] text-[18px] leading-relaxed text-graphite">
+            {entry.intro}
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
+            {entry.colors.map((c) => (
+              <li key={c.hex}>
+                <div
+                  className="h-16 rounded-md border border-line"
+                  style={{ background: c.hex }}
+                />
+                <p className="mt-2 text-[14px] font-medium">{c.name}</p>
+                <p className="text-[13px] text-graphite">
+                  <span className="font-mono">{c.hex}</span>
+                  <br />
+                  {c.role}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {entry.fonts.map((f) => (
+              <li key={f.name} className="rounded-lg bg-[#F5F5F5] p-5">
+                <p
+                  className="text-[26px] leading-snug text-[#2F5DAF]"
+                  style={{ fontFamily: `"${f.family}", sans-serif` }}
+                >
+                  {f.sample}
+                </p>
+                <p className="mt-3 text-[14px] font-medium">{f.name}</p>
+                <p className="text-[13px] text-graphite">{f.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
 
     case "list":
       return (

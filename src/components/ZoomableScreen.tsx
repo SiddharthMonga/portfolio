@@ -3,11 +3,31 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { screenId, type Screen } from "@/lib/screens";
+import { Fill } from "./Fill";
 
 // A screen that opens full size on click, so dense dashboards stay readable.
 export function ZoomableScreen({ screen }: { screen: Screen }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  if (!screen.image) return null;
+  if (!screen.image)
+    return (
+      <figure id={screenId(screen.title)} className="scroll-mt-10">
+        <div className="rounded-lg bg-tray p-2.5">
+          <div className="flex aspect-[5/4] items-center justify-center rounded-md border border-dashed border-graphite/30 bg-paper p-4 text-center">
+            <Fill value={{ todo: `${screen.title} visual` }} />
+          </div>
+        </div>
+        <figcaption className="mt-3 text-[15px]">
+          <span className="font-medium">{screen.title}</span>
+          <span className="text-graphite">
+            {" "}
+            {screen.label ?? "Proposed redesign"}
+          </span>
+          <span className="mt-1 block text-[14px] text-graphite">
+            {screen.caption}
+          </span>
+        </figcaption>
+      </figure>
+    );
 
   return (
     <figure id={screenId(screen.title)} className="scroll-mt-10">

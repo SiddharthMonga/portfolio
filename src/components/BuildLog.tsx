@@ -1,4 +1,4 @@
-import type { LogEntry, Text } from "@/content/projects";
+import type { Figure, LogEntry, Text } from "@/content/projects";
 import { Fill } from "./Fill";
 import { ZoomableScreen } from "./ZoomableScreen";
 import type { Screen } from "@/lib/screens";
@@ -98,6 +98,19 @@ function Flow({
   );
 }
 
+function Figures({ figures }: { figures?: Figure[] }) {
+  if (!figures || figures.length === 0) return null;
+  return (
+    <div
+      className={`mt-8 grid gap-6 ${figures.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+    >
+      {figures.map((f) => (
+        <ZoomableScreen key={f.title} screen={{ ...f, context: "" }} />
+      ))}
+    </div>
+  );
+}
+
 function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
   switch (entry.kind) {
     case "text":
@@ -106,13 +119,7 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
           <p className="max-w-[62ch] text-[18px] leading-relaxed text-graphite">
             <Fill value={entry.body} />
           </p>
-          {entry.figures && (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {entry.figures.map((f) => (
-                <ZoomableScreen key={f.title} screen={{ ...f, context: "" }} />
-              ))}
-            </div>
-          )}
+          <Figures figures={entry.figures} />
         </div>
       );
 
@@ -298,13 +305,16 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
 
     case "list":
       return (
-        <ul className="max-w-[62ch] space-y-4 text-[18px] leading-relaxed text-graphite">
-          {entry.items.map((item, i) => (
-            <li key={i} className="border-l-2 border-cobalt pl-5">
-              <Fill value={item} />
-            </li>
-          ))}
-        </ul>
+        <div>
+          <ul className="max-w-[62ch] space-y-4 text-[18px] leading-relaxed text-graphite">
+            {entry.items.map((item, i) => (
+              <li key={i} className="border-l-2 border-cobalt pl-5">
+                <Fill value={item} />
+              </li>
+            ))}
+          </ul>
+          <Figures figures={entry.figures} />
+        </div>
       );
 
     case "workflow":

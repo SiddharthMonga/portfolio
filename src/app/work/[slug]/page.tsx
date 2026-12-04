@@ -33,7 +33,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
     ),
   );
   const looseScreens = (project.screens ?? []).filter(
-    (sc) => sc.image && !inWorkflows.has(sc.title),
+    (sc) => !inWorkflows.has(sc.title),
   );
 
   return (
@@ -111,35 +111,37 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       )}
 
       {/* Screen strip: every key screen in one glance; each jumps to its place in the story */}
-      {project.screens && project.screens.some((sc) => sc.image) && (
+      {project.screens && project.screens.length > 0 && (
         <section aria-labelledby="screens" className="mt-20">
           <h2 id="screens" className="text-[15px] text-graphite">
             Key screens
           </h2>
-          <ul className="mt-4 grid grid-cols-3 gap-3 border-t border-ink pt-5 sm:grid-cols-6">
-            {project.screens
-              .filter((sc) => sc.image)
-              .map((sc) => (
-                <li key={sc.title}>
-                  <a href={`#${screenId(sc.title)}`} className="group block">
-                    <span className="block rounded-md bg-tray p-1.5">
-                      <span className="relative block aspect-[5/4] overflow-hidden rounded-sm border border-line transition-transform duration-200 group-hover:-translate-y-0.5">
-                        <Image
-                          src={sc.image!}
-                          alt=""
-                          fill
-                          sizes="180px"
-                          className="object-cover object-top"
-                        />
+          {project.screens.some((sc) => sc.image) && (
+            <ul className="mt-4 grid grid-cols-3 gap-3 border-t border-ink pt-5 sm:grid-cols-6">
+              {project.screens
+                .filter((sc) => sc.image)
+                .map((sc) => (
+                  <li key={sc.title}>
+                    <a href={`#${screenId(sc.title)}`} className="group block">
+                      <span className="block rounded-md bg-tray p-1.5">
+                        <span className="relative block aspect-[5/4] overflow-hidden rounded-sm border border-line transition-transform duration-200 group-hover:-translate-y-0.5">
+                          <Image
+                            src={sc.image!}
+                            alt=""
+                            fill
+                            sizes="180px"
+                            className="object-cover object-top"
+                          />
+                        </span>
                       </span>
-                    </span>
-                    <span className="mt-2 block text-[13px] leading-snug text-graphite transition-colors group-hover:text-cobalt">
-                      {sc.title}
-                    </span>
-                  </a>
-                </li>
-              ))}
-          </ul>
+                      <span className="mt-2 block text-[13px] leading-snug text-graphite transition-colors group-hover:text-cobalt">
+                        {sc.title}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          )}
           {/* Screens not placed inside a workflow get their own grid here */}
           {looseScreens.length > 0 && (
             <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">

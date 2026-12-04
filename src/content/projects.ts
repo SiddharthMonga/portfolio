@@ -1,3 +1,5 @@
+import type { Screen } from "@/lib/screens";
+
 // All portfolio content lives here. Edit text in this file; pages update automatically.
 // Anything wrapped in todo("...") renders as a visible "to fill" note on the site,
 // so missing content is never silently shown as if it were real.
@@ -8,6 +10,16 @@ export type Fill = { todo: string };
 export const todo = (note: string): Fill => ({ todo: note });
 export type Text = string | Fill;
 
+// A visual inside a build log entry. Without an image it shows as a labeled placeholder.
+export type Figure = {
+  title: string;
+  caption: string;
+  image?: string;
+  label?: string;
+  width?: number;
+  height?: number;
+};
+
 export type Decision = { title: Text; detail: Text };
 
 export type LogEntry =
@@ -15,14 +27,7 @@ export type LogEntry =
       kind: "text";
       heading: string;
       body: Text;
-      figures?: {
-        title: string;
-        caption: string;
-        image: string;
-        label?: string;
-        width?: number;
-        height?: number;
-      }[];
+      figures?: Figure[];
     }
   | {
       kind: "paths";
@@ -38,7 +43,7 @@ export type LogEntry =
       body?: Text;
     }
   | { kind: "ai"; heading: string; then: Text; now: Text }
-  | { kind: "list"; heading: string; items: Text[] }
+  | { kind: "list"; heading: string; items: Text[]; figures?: Figure[] }
   | {
       kind: "pairs";
       heading: string;
@@ -88,12 +93,7 @@ export type Project = {
   imageFit?: "cover" | "contain"; // contain for composites that must show whole
   decisions: Decision[];
   // Key screens shown near the top of the case study. Images go in /public/work/.
-  screens?: {
-    title: string;
-    context: string;
-    caption: string;
-    image?: string;
-  }[];
+  screens?: Screen[];
   log: LogEntry[];
 };
 
@@ -236,23 +236,27 @@ export const projects: Project[] = [
     screens: [
       {
         title: "Mood check-in",
+        label: "Final design",
         context: "Daily use",
         caption:
           "A swipeable dial instead of a dropdown. Logging a mood takes one gesture.",
       },
       {
         title: "Home screen",
+        label: "Final design",
         context: "Daily use",
         caption: "A personalized day, shaped by mood, goals, and pace.",
       },
       {
         title: "Calming playlist",
+        label: "Final design",
         context: "Daily use",
         caption:
           "Curated audio for the moments between therapy and daily life.",
       },
       {
         title: "Online therapy",
+        label: "Final design",
         context: "Getting help",
         caption: "Book, reschedule, and join sessions without leaving the app.",
       },
@@ -271,20 +275,14 @@ export const projects: Project[] = [
           {
             title: "Empathy map",
             caption:
-              "What people said, thought, did, and felt about managing their mental health, plus their pains and goals.",
-            image: "/work/clara-empathy-map.png",
+              "Rebuild in code from the real sticky notes: says, thinks, does, feels, pains, and goals.",
             label: "From the research",
-            width: 413,
-            height: 448,
           },
           {
             title: "Affinity diagram",
             caption:
-              "Notes grouped into features, wants, challenges, and focus areas, which became the four patterns below.",
-            image: "/work/clara-affinity.png",
+              "Rebuild in code from the real sticky notes: features, wants, challenges, and focus.",
             label: "From the research",
-            width: 639,
-            height: 410,
           },
         ],
       },
@@ -409,6 +407,24 @@ export const projects: Project[] = [
           "The mood question's copy got simpler.",
           "The sleep scale became readable without a label, using faces to show severity.",
           "The health goals screen became warmer and more inclusive.",
+        ],
+        figures: [
+          {
+            title: "Mood question",
+            caption:
+              "Lo-fi to final: the swipe dial, tested before color or motion.",
+            label: "Lo-fi to final",
+          },
+          {
+            title: "Sleep scale",
+            caption: "Lo-fi to final: faces show severity without a label.",
+            label: "Lo-fi to final",
+          },
+          {
+            title: "Health goals",
+            caption: "Lo-fi to final: warmer, more inclusive options.",
+            label: "Lo-fi to final",
+          },
         ],
       },
       {

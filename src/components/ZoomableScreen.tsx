@@ -23,13 +23,16 @@ export function ZoomableScreen({ screen }: { screen: Screen }) {
             alt={screen.title}
             fill
             sizes="(min-width: 1152px) 400px, 50vw"
-            className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+            className={`${screen.width ? "object-contain p-2" : "object-cover object-top"} transition-transform duration-300 group-hover:scale-[1.015]`}
           />
         </span>
       </button>
       <figcaption className="mt-3 text-[15px]">
         <span className="font-medium">{screen.title}</span>
-        <span className="text-graphite"> Proposed redesign</span>
+        <span className="text-graphite">
+          {" "}
+          {screen.label ?? "Proposed redesign"}
+        </span>
       </figcaption>
 
       <dialog
@@ -43,7 +46,9 @@ export function ZoomableScreen({ screen }: { screen: Screen }) {
           <div className="mb-4 flex items-start justify-between gap-6">
             <div>
               <p className="text-[18px] font-medium">{screen.title}</p>
-              <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-graphite">{screen.caption}</p>
+              <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-graphite">
+                {screen.caption}
+              </p>
             </div>
             <button
               type="button"
@@ -56,10 +61,11 @@ export function ZoomableScreen({ screen }: { screen: Screen }) {
           <Image
             src={screen.image}
             alt={screen.title}
-            width={1600}
-            height={1280}
+            width={screen.width ?? 1600}
+            height={screen.height ?? 1280}
             sizes="94vw"
-            className="h-auto w-full rounded-md border border-line"
+            className="mx-auto h-auto w-full rounded-md border border-line"
+            style={screen.width ? { maxWidth: screen.width * 1.5 } : undefined}
           />
         </div>
       </dialog>

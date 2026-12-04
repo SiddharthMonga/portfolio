@@ -6,7 +6,10 @@ import { useState } from "react";
 const moods = [
   { label: "Calm", reply: "Nice. Want to note what helped today?" },
   { label: "Okay", reply: "Okay counts. One small thing for yourself later?" },
-  { label: "Tense", reply: "Thanks for saying so. Try one slow breath with me?" },
+  {
+    label: "Tense",
+    reply: "Thanks for saying so. Try one slow breath with me?",
+  },
   { label: "Low", reply: "That's heavy. You don't have to fix it right now." },
 ] as const;
 
@@ -23,10 +26,16 @@ export function HeroCheckIn() {
           </p>
           <div className="mt-auto" aria-live="polite">
             {picked !== null && (
-              <p className="settle mb-4 text-[15px] leading-snug text-ink">{moods[picked].reply}</p>
+              <p className="settle mb-4 text-[15px] leading-snug text-ink">
+                {moods[picked].reply}
+              </p>
             )}
           </div>
-          <div role="group" aria-label="Pick how you feel" className="grid grid-cols-2 gap-2">
+          <div
+            role="group"
+            aria-label="Pick how you feel"
+            className="grid grid-cols-2 gap-2"
+          >
             {moods.map((m, i) => (
               <button
                 key={m.label}

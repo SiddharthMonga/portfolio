@@ -14,7 +14,10 @@ export function Header() {
         <Link href="/#about" className="transition-colors hover:text-ink">
           About
         </Link>
-        <a href={`mailto:${site.email}`} className="transition-colors hover:text-ink">
+        <a
+          href={`mailto:${site.email}`}
+          className="transition-colors hover:text-ink"
+        >
           Email
         </a>
       </nav>

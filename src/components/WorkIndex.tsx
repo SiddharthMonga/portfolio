@@ -37,7 +37,9 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                   <span className="text-cobalt">{statusText[p.status]}</span>
                 )}
               </span>
-              <span className="text-[14px] text-graphite tabular-nums">{p.year}</span>
+              <span className="text-[14px] text-graphite tabular-nums">
+                {p.year}
+              </span>
             </Link>
           </li>
         ))}
@@ -60,7 +62,9 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               ))}
             </div>
             <p className="mt-4 text-[15px] font-medium">{current.name}</p>
-            <p className="text-[14px] text-graphite">{statusText[current.status]}</p>
+            <p className="text-[14px] text-graphite">
+              {statusText[current.status]}
+            </p>
           </div>
         </div>
       </div>

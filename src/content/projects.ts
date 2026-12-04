@@ -11,7 +11,19 @@ export type Text = string | Fill;
 export type Decision = { title: Text; detail: Text };
 
 export type LogEntry =
-  | { kind: "text"; heading: string; body: Text }
+  | {
+      kind: "text";
+      heading: string;
+      body: Text;
+      figures?: {
+        title: string;
+        caption: string;
+        image: string;
+        label?: string;
+        width?: number;
+        height?: number;
+      }[];
+    }
   | {
       kind: "paths";
       heading: string;
@@ -19,10 +31,21 @@ export type LogEntry =
       chose: Text;
       note: Text; // the one handwritten margin note
     }
-  | { kind: "metrics"; heading: string; metrics: { value: string; label: string }[]; body?: Text }
+  | {
+      kind: "metrics";
+      heading: string;
+      metrics: { value: string; label: string }[];
+      body?: Text;
+    }
   | { kind: "ai"; heading: string; then: Text; now: Text }
   | { kind: "list"; heading: string; items: Text[] }
-  | { kind: "pairs"; heading: string; left: string; right: string; rows: { a: Text; b: Text }[] }
+  | {
+      kind: "pairs";
+      heading: string;
+      left: string;
+      right: string;
+      rows: { a: Text; b: Text }[];
+    }
   | {
       kind: "ia";
       heading: string;
@@ -65,7 +88,12 @@ export type Project = {
   imageFit?: "cover" | "contain"; // contain for composites that must show whole
   decisions: Decision[];
   // Key screens shown near the top of the case study. Images go in /public/work/.
-  screens?: { title: string; context: string; caption: string; image?: string }[];
+  screens?: {
+    title: string;
+    context: string;
+    caption: string;
+    image?: string;
+  }[];
   log: LogEntry[];
 };
 
@@ -77,7 +105,8 @@ export const projects: Project[] = [
     outcome: "An AI design partner built on the Claude API and Figma.",
     status: "building",
     tier: "featured",
-    summary: "A design partner that works inside Figma, built on the Claude API and Figma MCP.",
+    summary:
+      "A design partner that works inside Figma, built on the Claude API and Figma MCP.",
     spec: [
       { label: "Role", value: "Designer and builder" },
       { label: "Stack", value: "Claude API, Figma MCP" },
@@ -87,7 +116,13 @@ export const projects: Project[] = [
       { title: todo("Key decision 1"), detail: todo("What you chose and why") },
     ],
     log: [
-      { kind: "text", heading: "The bet", body: todo("What Co-Designer is trying to change, in one or two sentences.") },
+      {
+        kind: "text",
+        heading: "The bet",
+        body: todo(
+          "What Co-Designer is trying to change, in one or two sentences.",
+        ),
+      },
     ],
   },
   {
@@ -105,20 +140,33 @@ export const projects: Project[] = [
       { label: "Outcome", value: "Published at AMIA 2024" },
     ],
     decisions: [
-      { title: "Co-designed with the students it serves", detail: todo("Why co-design, and how sessions ran.") },
-      { title: todo("A key design decision"), detail: todo("What you chose, and what the research showed.") },
-      { title: "From research to a published paper", detail: todo("What the AMIA paper contributed.") },
+      {
+        title: "Co-designed with the students it serves",
+        detail: todo("Why co-design, and how sessions ran."),
+      },
+      {
+        title: todo("A key design decision"),
+        detail: todo("What you chose, and what the research showed."),
+      },
+      {
+        title: "From research to a published paper",
+        detail: todo("What the AMIA paper contributed."),
+      },
     ],
     log: [
       {
         kind: "text",
         heading: "The bet",
-        body: todo("Why international students struggle with US health insurance, and what Compass set out to fix."),
+        body: todo(
+          "Why international students struggle with US health insurance, and what Compass set out to fix.",
+        ),
       },
       {
         kind: "text",
         heading: "Where I went deep",
-        body: todo("Methods and scale: number of participants, interviews, surveys, co-design sessions."),
+        body: todo(
+          "Methods and scale: number of participants, interviews, surveys, co-design sessions.",
+        ),
       },
       {
         kind: "paths",
@@ -130,7 +178,9 @@ export const projects: Project[] = [
       {
         kind: "metrics",
         heading: "What changed",
-        metrics: [{ value: "AMIA 2024", label: "published, as lead researcher" }],
+        metrics: [
+          { value: "AMIA 2024", label: "published, as lead researcher" },
+        ],
         body: todo("Findings or outcomes beyond the publication."),
       },
       {
@@ -145,7 +195,8 @@ export const projects: Project[] = [
     slug: "clara",
     name: "Clara",
     year: "2025",
-    outcome: "A mental wellness app designed to feel safe to open on a bad day.",
+    outcome:
+      "A mental wellness app designed to feel safe to open on a bad day.",
     status: "building",
     tier: "featured",
     summary:
@@ -153,8 +204,15 @@ export const projects: Project[] = [
     spec: [
       { label: "Role", value: "Product designer, self-initiated and solo" },
       { label: "Timeline", value: "Sep 2024 to Jan 2025" },
-      { label: "Research", value: "Interviews and surveys with 8 people, plus Calm, Headspace, and Moodfit" },
-      { label: "Testing", value: "Usability tests with 5 of the 8 participants" },
+      {
+        label: "Research",
+        value:
+          "Interviews and surveys with 8 people, plus Calm, Headspace, and Moodfit",
+      },
+      {
+        label: "Testing",
+        value: "Usability tests with 5 of the 8 participants",
+      },
       { label: "Platform", value: "Mobile app" },
       { label: "Status", value: "Live product in progress" },
     ],
@@ -162,12 +220,12 @@ export const projects: Project[] = [
       {
         title: "Ask how people feel, in plain words",
         detail:
-          "Emotion-first language, like \"How are you feeling?\", instead of clinical terms. Wellness apps lose people when they feel like a doctor's form.",
+          'Emotion-first language, like "How are you feeling?", instead of clinical terms. Wellness apps lose people when they feel like a doctor\'s form.',
       },
       {
         title: "Make the assessment feel finite",
         detail:
-          "A visible \"2 of 5\" counter turns an open-ended questionnaire into something people can see the end of.",
+          'A visible "2 of 5" counter turns an open-ended questionnaire into something people can see the end of.',
       },
       {
         title: "Let answers shape the home",
@@ -179,7 +237,8 @@ export const projects: Project[] = [
       {
         title: "Mood check-in",
         context: "Daily use",
-        caption: "A swipeable dial instead of a dropdown. Logging a mood takes one gesture.",
+        caption:
+          "A swipeable dial instead of a dropdown. Logging a mood takes one gesture.",
       },
       {
         title: "Home screen",
@@ -189,7 +248,8 @@ export const projects: Project[] = [
       {
         title: "Calming playlist",
         context: "Daily use",
-        caption: "Curated audio for the moments between therapy and daily life.",
+        caption:
+          "Curated audio for the moments between therapy and daily life.",
       },
       {
         title: "Online therapy",
@@ -201,14 +261,32 @@ export const projects: Project[] = [
       {
         kind: "text",
         heading: "The bet",
-        body:
-          "1 in 5 people struggle with mental health, yet most wellness apps feel more clinical than calming. Long waitlists, high costs, and cold, overwhelming apps make seeking help harder, so people avoid support because the experience feels worse than the problem. The goal: an app that feels safe to open on a bad day.",
+        body: "1 in 5 people struggle with mental health, yet most wellness apps feel more clinical than calming. Long waitlists, high costs, and cold, overwhelming apps make seeking help harder, so people avoid support because the experience feels worse than the problem. The goal: an app that feels safe to open on a bad day.",
       },
       {
         kind: "text",
         heading: "Where I went deep",
-        body:
-          "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Later, 5 of the 8 came back to test the designs; the others weren't available. I sorted what people told me into an empathy map and an affinity diagram, grouping their wants, challenges, and focus areas, and four patterns came out of it. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical.",
+        body: "I interviewed and surveyed 8 people about how they manage their mental health, and stress-tested the apps they already use. Calm has a rich meditation library but costs a lot and barely personalizes. Headspace onboards well, but its interface can overwhelm, and it has no path to therapy. Moodfit tracks moods in detail but feels clinical. I sorted what people told me into an empathy map and an affinity diagram, grouping their wants, challenges, and focus areas, and four patterns came out of it. Later, 5 of the 8 came back to test the designs; the others weren't available.",
+        figures: [
+          {
+            title: "Empathy map",
+            caption:
+              "What people said, thought, did, and felt about managing their mental health, plus their pains and goals.",
+            image: "/work/clara-empathy-map.png",
+            label: "From the research",
+            width: 413,
+            height: 448,
+          },
+          {
+            title: "Affinity diagram",
+            caption:
+              "Notes grouped into features, wants, challenges, and focus areas, which became the four patterns below.",
+            image: "/work/clara-affinity.png",
+            label: "From the research",
+            width: 639,
+            height: 410,
+          },
+        ],
       },
       {
         kind: "list",
@@ -225,7 +303,7 @@ export const projects: Project[] = [
         heading: "Who I designed for",
         items: [
           "Three personas, built from the patterns across all 8 interviews.",
-          "Emily, 28, marketing coordinator. Stressed by deadlines and overwhelmed by app choice; needs a few tools that work. Her persona line: \"I don't need 50 features. I need the right three, done well.\"",
+          'Emily, 28, marketing coordinator. Stressed by deadlines and overwhelmed by app choice; needs a few tools that work. Her persona line: "I don\'t need 50 features. I need the right three, done well."',
           "Sofia, 42, HR manager. Supports everyone else's wellbeing while burning out herself; needs privacy and quick relief. Her persona line: \"If it takes more than 2 minutes to feel the benefit, I won't come back.\"",
           "Mia, 19, psychology student. Anxiety spikes around exams; wants to manage it privately and on her own terms, without too many features. Her needs shape the live version: one simple loop, and data that never leaves the phone.",
         ],
@@ -266,10 +344,34 @@ export const projects: Project[] = [
           { step: "Home", detail: "Shaped by your answers" },
         ],
         branches: [
-          { name: "Home", items: ["Today's tasks", "Featured posts", "Mental state", "Notifications", "Profile"] },
-          { name: "Calming playlist", items: ["Peaceful music", "Create a playlist"] },
-          { name: "Community", items: ["Popular groups", "My groups", "Post in a group"] },
-          { name: "Wellness hub", items: ["Mood tracker", "Assessment", "Activity", "Meditation", "Analytics"] },
+          {
+            name: "Home",
+            items: [
+              "Today's tasks",
+              "Featured posts",
+              "Mental state",
+              "Notifications",
+              "Profile",
+            ],
+          },
+          {
+            name: "Calming playlist",
+            items: ["Peaceful music", "Create a playlist"],
+          },
+          {
+            name: "Community",
+            items: ["Popular groups", "My groups", "Post in a group"],
+          },
+          {
+            name: "Wellness hub",
+            items: [
+              "Mood tracker",
+              "Assessment",
+              "Activity",
+              "Meditation",
+              "Analytics",
+            ],
+          },
         ],
       },
       {
@@ -285,8 +387,18 @@ export const projects: Project[] = [
           { name: "Soft gray", hex: "#7F7F7F", role: "Supporting text" },
         ],
         fonts: [
-          { name: "Comfortaa", role: "Headings and body", sample: "How are you feeling today?", family: "Comfortaa" },
-          { name: "Montserrat Alternates", role: "Wordmark", sample: "CLARA", family: "Montserrat Alternates" },
+          {
+            name: "Comfortaa",
+            role: "Headings and body",
+            sample: "How are you feeling today?",
+            family: "Comfortaa",
+          },
+          {
+            name: "Montserrat Alternates",
+            role: "Wordmark",
+            sample: "CLARA",
+            family: "Montserrat Alternates",
+          },
         ],
       },
       {
@@ -331,10 +443,8 @@ export const projects: Project[] = [
       {
         kind: "ai",
         heading: "What I'd do with AI now",
-        then:
-          "Clara lived as a Figma prototype. Testers clicked through screens, and the future plans leaned on badges and streaks to keep people coming back.",
-        now:
-          "I'm rebuilding Clara as a working product, with AI as my build partner, so people use the real thing instead of a simulation. And no streaks, by design: a missed day shouldn't feel like failing on an app meant to be safe on a bad day.",
+        then: "Clara lived as a Figma prototype. Testers clicked through screens, and the future plans leaned on badges and streaks to keep people coming back.",
+        now: "I'm rebuilding Clara as a working product, with AI as my build partner, so people use the real thing instead of a simulation. And no streaks, by design: a missed day shouldn't feel like failing on an app meant to be safe on a bad day.",
       },
     ],
   },
@@ -342,7 +452,8 @@ export const projects: Project[] = [
     slug: "greyorange",
     name: "GreyOrange",
     year: "2025",
-    outcome: "Warehouse tool redesigns projected to cut floor downtime per robot fault by 70%.",
+    outcome:
+      "Warehouse tool redesigns projected to cut floor downtime per robot fault by 70%.",
     image: "/work/greyorange.png",
     imageFit: "contain",
     status: "case-study",
@@ -350,12 +461,29 @@ export const projects: Project[] = [
     summary:
       "Redesigned three workflows in the warehouse management system behind GreyOrange's autonomous robots, grounded in field research at a live DHL fulfilment site.",
     spec: [
-      { label: "Role", value: "Sole UX designer, with PMs, engineers, and operators" },
+      {
+        label: "Role",
+        value: "Sole UX designer, with PMs, engineers, and operators",
+      },
       { label: "Timeline", value: "Jun to Sep 2025, contract" },
-      { label: "Research", value: "Multiple site visits: six pick and put loops, plus packing and shipping teams, on a live DHL floor" },
-      { label: "Scope", value: "3 workflows, 3 user roles, 700+ robots on one floor" },
-      { label: "Outcome", value: "Redesigns tested on site, handed off, and adopted by the team" },
-      { label: "Skills", value: "Field research, enterprise UX, accessibility, data visualization, prototyping" },
+      {
+        label: "Research",
+        value:
+          "Multiple site visits: six pick and put loops, plus packing and shipping teams, on a live DHL floor",
+      },
+      {
+        label: "Scope",
+        value: "3 workflows, 3 user roles, 700+ robots on one floor",
+      },
+      {
+        label: "Outcome",
+        value: "Redesigns tested on site, handed off, and adopted by the team",
+      },
+      {
+        label: "Skills",
+        value:
+          "Field research, enterprise UX, accessibility, data visualization, prototyping",
+      },
     ],
     decisions: [
       {
@@ -386,13 +514,15 @@ export const projects: Project[] = [
         title: "Delay State",
         image: "/work/go-delay-state.png",
         context: "Operators",
-        caption: "An amber delay banner replaces the countdown, with the source bot, zone, and estimated wait. No supervisor call needed.",
+        caption:
+          "An amber delay banner replaces the countdown, with the source bot, zone, and estimated wait. No supervisor call needed.",
       },
       {
         title: "RMS Map, Full Floor View",
         image: "/work/go-rms-map.png",
         context: "Technicians",
-        caption: "700+ bots on a single floor. Zone 28 highlighted in red, with the faulty bot visible at full-floor zoom.",
+        caption:
+          "700+ bots on a single floor. Zone 28 highlighted in red, with the faulty bot visible at full-floor zoom.",
       },
       {
         title: "Bot Detail Panel, Error State",
@@ -405,7 +535,8 @@ export const projects: Project[] = [
         title: "Fulfillment Dashboard",
         image: "/work/go-fulfillment.png",
         context: "Fulfilment staff",
-        caption: "Priority-ranked tote queue, SLA risk indicators, upstream fault feed, and shipment cutoff timers.",
+        caption:
+          "Priority-ranked tote queue, SLA risk indicators, upstream fault feed, and shipment cutoff timers.",
       },
       {
         title: "Tote At Risk State",
@@ -419,14 +550,12 @@ export const projects: Project[] = [
       {
         kind: "text",
         heading: "The bet",
-        body:
-          "GreyOrange builds autonomous robots for warehouse fulfilment. The system runs 20 hours a day, shutting down only between midnight and 4am, with 700+ robots on a single floor: RMS bots in small and large rack sizes that bring items to pickers, and RTP bots that sort and transport. At that scale, poor UX isn't a design problem. It's a throughput problem. Three roles were underserved by the same system: robot technicians, pick station operators, and fulfilment staff.",
+        body: "GreyOrange builds autonomous robots for warehouse fulfilment. The system runs 20 hours a day, shutting down only between midnight and 4am, with 700+ robots on a single floor: RMS bots in small and large rack sizes that bring items to pickers, and RTP bots that sort and transport. At that scale, poor UX isn't a design problem. It's a throughput problem. Three roles were underserved by the same system: robot technicians, pick station operators, and fulfilment staff.",
       },
       {
         kind: "text",
         heading: "Where I went deep",
-        body:
-          "I was the only UX designer, working alongside PMs, engineers, and the operators themselves. Across multiple visits to the DHL site, working around live operations, I shadowed six pick and put loops, each run by five pickers and five put operators, plus the packing and shipping teams, often with 20 to 30 people working at once. I followed the loops closely through real shifts and watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
+        body: "I was the only UX designer, working alongside PMs, engineers, and the operators themselves. Across multiple visits to the DHL site, working around live operations, I shadowed six pick and put loops, each run by five pickers and five put operators, plus the packing and shipping teams, often with 20 to 30 people working at once. I followed the loops closely through real shifts and watched for patterns, workarounds, and the moments people stalled, then interviewed them one on one and in group sessions. From there it was a loop: put the redesigns in front of the people on the floor, take their feedback, revise, and go again until the final version held up in the real environment.",
       },
       {
         kind: "workflow",
@@ -445,14 +574,16 @@ export const projects: Project[] = [
               "A red outline and pulsing badge, visible at full-floor zoom.",
           },
           {
-            problem: "Errors were raw strings like \"Main_Error: Large Angular Deviation\".",
+            problem:
+              'Errors were raw strings like "Main_Error: Large Angular Deviation".',
             design:
-              "Plain-English errors with cause and fix (\"Wheel slip at [39,1], check floor surface\"), so technicians decide on the spot: pause the zone, or call the bot back.",
+              'Plain-English errors with cause and fix ("Wheel slip at [39,1], check floor surface"), so technicians decide on the spot: pause the zone, or call the bot back.',
           },
           {
-            problem: "No way to see travel paths, or which orders a fault affected.",
+            problem:
+              "No way to see travel paths, or which orders a fault affected.",
             design:
-              "A path overlay to diagnose obstructions, and an impact panel (\"Blocking 4 tasks, delaying 2 orders\") to triage by business impact.",
+              'A path overlay to diagnose obstructions, and an impact panel ("Blocking 4 tasks, delaying 2 orders") to triage by business impact.',
           },
         ],
         before: [
@@ -466,7 +597,7 @@ export const projects: Project[] = [
           { step: "Bot fault", detail: "Zone auto-isolated" },
           { step: "Spot the bot", detail: "Red outline, instant ID" },
           { step: "Go to zone", detail: "Others keep running" },
-          { step: "Read plain error", detail: "\"Wheel slip at [39,1]\"" },
+          { step: "Read plain error", detail: '"Wheel slip at [39,1]"' },
           { step: "Fix and resume", detail: "Minimal downtime" },
         ],
         metrics: [
@@ -475,7 +606,8 @@ export const projects: Project[] = [
           { value: "45%", label: "faster to resolve a fault" },
           { value: "3×", label: "faster triage of multiple faults" },
         ],
-        metricsNote: "Projected from testing the prototypes with technicians on site.",
+        metricsNote:
+          "Projected from testing the prototypes with technicians on site.",
       },
       {
         kind: "workflow",
@@ -484,22 +616,26 @@ export const projects: Project[] = [
         who: "Pick station operators",
         pairs: [
           {
-            problem: "No arrival time or item count, so operators stood idle or rushed.",
+            problem:
+              "No arrival time or item count, so operators stood idle or rushed.",
             design:
-              "A countdown (\"Next bot in 27s\") with a mini-queue and item counts.",
+              'A countdown ("Next bot in 27s") with a mini-queue and item counts.',
           },
           {
-            problem: "Delays happened with no explanation. Operators just waited.",
+            problem:
+              "Delays happened with no explanation. Operators just waited.",
             design:
-              "Inline delay reasons (\"Bot 13443 blocking path in Zone 28, est. 45s\"). No supervisor call needed.",
+              'Inline delay reasons ("Bot 13443 blocking path in Zone 28, est. 45s"). No supervisor call needed.',
           },
           {
-            problem: "Alerts got missed: some operators were hard of hearing, others looked away during picks, on a loud floor.",
+            problem:
+              "Alerts got missed: some operators were hard of hearing, others looked away during picks, on a loud floor.",
             design:
               "Alerts on more than one channel: stronger visuals plus configurable audio cues.",
           },
           {
-            problem: "Every number had equal weight, with poor contrast on the monitors.",
+            problem:
+              "Every number had equal weight, with poor contrast on the monitors.",
             design:
               "A clear type hierarchy, high contrast, tested against glare.",
           },
@@ -511,9 +647,9 @@ export const projects: Project[] = [
           { step: "Call supervisor", detail: "Find out why" },
         ],
         after: [
-          { step: "Visible countdown", detail: "\"Next bot: 27s\"" },
+          { step: "Visible countdown", detail: '"Next bot: 27s"' },
           { step: "Items visible", detail: "Clear item count" },
-          { step: "Delay flagged", detail: "\"Bot 13443, Zone 28\"" },
+          { step: "Delay flagged", detail: '"Bot 13443, Zone 28"' },
           { step: "No call needed", detail: "Self-service info" },
         ],
         metrics: [
@@ -521,7 +657,8 @@ export const projects: Project[] = [
           { value: "80%", label: "fewer calls asking about delays" },
           { value: "22%", label: "more accurate task preparation" },
         ],
-        metricsNote: "Projected from testing the prototypes with operators on site.",
+        metricsNote:
+          "Projected from testing the prototypes with operators on site.",
       },
       {
         kind: "workflow",
@@ -530,19 +667,20 @@ export const projects: Project[] = [
         who: "Fulfilment staff",
         pairs: [
           {
-            problem: "All totes looked equal, so nobody could tell which orders were SLA-critical.",
-            design:
-              "A tote queue ranked by urgency, with SLA-risk flags.",
+            problem:
+              "All totes looked equal, so nobody could tell which orders were SLA-critical.",
+            design: "A tote queue ranked by urgency, with SLA-risk flags.",
           },
           {
-            problem: "Upstream delays reached staff last, with no reason or ETA.",
+            problem:
+              "Upstream delays reached staff last, with no reason or ETA.",
             design:
               "Upstream delays shown early, with a reason and ETA for every delayed tote.",
           },
           {
-            problem: "No view of which totes would miss the truck. Once it left, the order was gone.",
-            design:
-              "Shipment cutoff timers, while there's still time to act.",
+            problem:
+              "No view of which totes would miss the truck. Once it left, the order was gone.",
+            design: "Shipment cutoff timers, while there's still time to act.",
           },
         ],
         before: [
@@ -555,7 +693,7 @@ export const projects: Project[] = [
         after: [
           { step: "See full queue", detail: "Ranked by urgency" },
           { step: "Priority clear", detail: "SLA risk visible" },
-          { step: "Risk flagged", detail: "\"Bot rerouting, +3m\"" },
+          { step: "Risk flagged", detail: '"Bot rerouting, +3m"' },
           { step: "No calls", detail: "Self-service info" },
           { step: "Shipment met", detail: "On the truck" },
         ],
@@ -564,13 +702,13 @@ export const projects: Project[] = [
           { value: "40%", label: "less idle time" },
           { value: "30%", label: "better SLA performance" },
         ],
-        metricsNote: "Projected from testing the prototypes with fulfilment staff on site.",
+        metricsNote:
+          "Projected from testing the prototypes with fulfilment staff on site.",
       },
       {
         kind: "text",
         heading: "What happened next",
-        body:
-          "I handed the redesigns off to the PMs and engineers, and the team adopted them. My contract ended in September 2025, so I wasn't there to measure results after launch, which is why the numbers above are projections from on-site testing.",
+        body: "I handed the redesigns off to the PMs and engineers, and the team adopted them. My contract ended in September 2025, so I wasn't there to measure results after launch, which is why the numbers above are projections from on-site testing.",
       },
       {
         kind: "list",
@@ -584,10 +722,8 @@ export const projects: Project[] = [
       {
         kind: "ai",
         heading: "What I'd do with AI now",
-        then:
-          "Every round meant synthesizing shadowing notes and interviews by hand, then reworking prototypes before the next visit. Patterns surfaced days after I'd seen them on the floor.",
-        now:
-          "I'd synthesize notes with AI the same day, so patterns surface between visits instead of after them. I'd test working prototypes fed with simulated data from 700 bots, so technicians react to real faults and delays, not static screens. And I'd draft plain-English versions of every raw error string with AI, then validate them with technicians. The calls on what to observe and what to change would stay mine.",
+        then: "Every round meant synthesizing shadowing notes and interviews by hand, then reworking prototypes before the next visit. Patterns surfaced days after I'd seen them on the floor.",
+        now: "I'd synthesize notes with AI the same day, so patterns surface between visits instead of after them. I'd test working prototypes fed with simulated data from 700 bots, so technicians react to real faults and delays, not static screens. And I'd draft plain-English versions of every raw error string with AI, then validate them with technicians. The calls on what to observe and what to change would stay mine.",
       },
     ],
   },
@@ -607,10 +743,12 @@ export const projects: Project[] = [
     slug: "webplus",
     name: "WebPlus",
     year: "",
-    outcome: "A browser extension that makes reading easier for dyslexic users.",
+    outcome:
+      "A browser extension that makes reading easier for dyslexic users.",
     status: "case-study",
     tier: "more",
-    summary: "An accessibility browser extension designed for dyslexic users, at UMBC.",
+    summary:
+      "An accessibility browser extension designed for dyslexic users, at UMBC.",
     spec: [],
     decisions: [],
     log: [],
@@ -622,7 +760,8 @@ export const projects: Project[] = [
     outcome: "A modern interface for the 1995 classifieds site.",
     status: "case-study",
     tier: "more",
-    summary: "A redesign that gives the 1995 classifieds site a modern interface.",
+    summary:
+      "A redesign that gives the 1995 classifieds site a modern interface.",
     spec: [],
     decisions: [],
     log: [],
@@ -640,7 +779,6 @@ export const site = {
   role: "UX researcher who designs and ships",
   headline: "I research, design, and ship products people actually use.",
   // Wrap up to three key phrases in **double asterisks** to emphasize them.
-  lede:
-    "**UX researcher and designer** at heart. Research finds the problem worth solving, design shapes the answer, and **AI** helps me ship the product in days.",
+  lede: "**UX researcher and designer** at heart. Research finds the problem worth solving, design shapes the answer, and **AI** helps me ship the product in days.",
   current: "Currently a user researcher at Apple",
 };

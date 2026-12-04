@@ -102,9 +102,18 @@ function Entry({ entry, screens }: { entry: LogEntry; screens: Screen[] }) {
   switch (entry.kind) {
     case "text":
       return (
-        <p className="max-w-[62ch] text-[18px] leading-relaxed text-graphite">
-          <Fill value={entry.body} />
-        </p>
+        <div>
+          <p className="max-w-[62ch] text-[18px] leading-relaxed text-graphite">
+            <Fill value={entry.body} />
+          </p>
+          {entry.figures && (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {entry.figures.map((f) => (
+                <ZoomableScreen key={f.title} screen={{ ...f, context: "" }} />
+              ))}
+            </div>
+          )}
+        </div>
       );
 
     case "paths":

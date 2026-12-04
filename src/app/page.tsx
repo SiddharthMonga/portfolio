@@ -78,7 +78,10 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section id="about" className="mt-36 scroll-mt-10 grid gap-10 md:grid-cols-[minmax(0,15rem)_1fr]">
+      <section
+        id="about"
+        className="mt-36 scroll-mt-10 grid gap-10 md:grid-cols-[minmax(0,15rem)_1fr]"
+      >
         <div>
           <h2 className="text-[15px] text-graphite">About</h2>
           {/* Photo goes here: add /public/sid.jpg and swap this block for an <Image>. */}
@@ -88,14 +91,16 @@ export default function Home() {
         </div>
         <div>
           <p className="max-w-[30ch] text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[36px]">
-            I&apos;m Sid. Research is where I start, and shipping is where I finish.
+            I&apos;m Sid. Research is where I start, and shipping is where I
+            finish.
           </p>
           <div className="mt-8 max-w-[62ch] space-y-5 text-[17px] text-graphite">
             <p>
-              Most research ends in a report. Mine usually ends in something people can use. I have about
-              three years of experience across AI, health, and enterprise robotics, an M.S. in
-              Human-Computer Interaction from UMBC, and a B.E. in Computer Science, so I&apos;m as
-              comfortable in a codebase as in a research session.
+              Most research ends in a report. Mine usually ends in something
+              people can use. I have about three years of experience across AI,
+              health, and enterprise robotics, an M.S. in Human-Computer
+              Interaction from UMBC, and a B.E. in Computer Science, so I&apos;m
+              as comfortable in a codebase as in a research session.
             </p>
           </div>
 
@@ -103,7 +108,9 @@ export default function Home() {
             {principles.map((p) => (
               <div key={p.title} className="border-t border-line pt-5">
                 <dt className="text-[17px] font-medium">{p.title}</dt>
-                <dd className="mt-2 text-[16px] leading-relaxed text-graphite">{p.body}</dd>
+                <dd className="mt-2 text-[16px] leading-relaxed text-graphite">
+                  {p.body}
+                </dd>
               </div>
             ))}
           </dl>
